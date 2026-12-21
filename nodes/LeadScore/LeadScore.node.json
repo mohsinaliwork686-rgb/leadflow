@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-leadscore.leadScore",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Sales"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/mohsinaliwork686-rgb/leadflow#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/mohsinaliwork686-rgb/leadflow#readme"
+			}
+		]
+	}
+}

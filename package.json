@@ -1,0 +1,54 @@
+{
+	"name": "n8n-nodes-leadscore",
+	"version": "0.1.0",
+	"description": "Scores new leads with Claude against your own rules, with reasons and the missing information, inside n8n",
+	"license": "MIT",
+	"homepage": "https://github.com/mohsinaliwork686-rgb/leadflow#readme",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"lead scoring",
+		"claude",
+		"anthropic",
+		"crm"
+	],
+	"author": {
+		"name": "Mohsin Ali",
+		"email": "229973101+mohsinaliwork686-rgb@users.noreply.github.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/mohsinaliwork686-rgb/leadflow.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [],
+		"nodes": [
+			"dist/nodes/LeadScore/LeadScore.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^1.6.5",
+		"eslint": "9.39.4",
+		"n8n-workflow": "3.6.2",
+		"prettier": "3.8.3",
+		"release-it": "21.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
