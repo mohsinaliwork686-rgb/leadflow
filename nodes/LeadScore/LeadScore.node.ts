@@ -6,6 +6,8 @@ import type {
 } from 'n8n-workflow';
 import { NodeConnectionTypes } from 'n8n-workflow';
 
+export const CREDENTIAL_NAME = 'leadflowAnthropicApi';
+
 export class LeadScore implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'LeadScore',
@@ -22,6 +24,12 @@ export class LeadScore implements INodeType {
 		usableAsTool: true,
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],
+		credentials: [
+			{
+				name: CREDENTIAL_NAME,
+				required: true,
+			},
+		],
 		properties: [
 			{
 				displayName: 'Resource',
