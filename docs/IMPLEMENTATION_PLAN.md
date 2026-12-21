@@ -260,3 +260,23 @@ the n8n-in-Docker test and its CI job, the rules and the labelled leads.
 publish workflow, the README (setup, what broke, results or "not run yet"), and a last pass.
 
 ## 13. What changed and why
+
+**Day 1.**
+
+- **"Mostly links" was the wrong spam rule.** The first version refused a message when links made up over half its
+  non-space characters. A test enquiry with one link to a PDF of their plans and a sentence about it (41 of 74
+  characters) was refused. The rule is now: three or more links, or a link with fewer than three other words. That
+  enquiry gets through.
+- **Tests load n8n-workflow's CommonJS build.** Its ES module build imports files without extensions, which Node's
+  loader can't resolve, so vitest points `n8n-workflow` at `dist/cjs`, the same build n8n itself `require`s.
+- **Settings are checked before anything else.** Thresholds must be whole numbers from 0 to 100 with warm below hot,
+  rules can't be blank, and max tokens must be 256 to 16,000. A bad setting fails before the screen or any call, so
+  a misconfigured node can't spend money.
+- **The node type depends on where n8n finds the package (checked ahead of day 2).** A short trial in Docker with
+  n8n 2.49.9 and the packed package: installed under `~/.n8n/nodes/node_modules`, where Settings → Community nodes
+  puts it, the type is `n8n-nodes-leadscore.leadScore`; under `~/.n8n/custom`, where `n8n-node dev` links it, it is
+  `CUSTOM.leadScore`. The workflows use the first. n8n writes a `package.json` into `~/.n8n/nodes` at start, so the
+  day 2 test copies the package into the container instead of mounting it read-only. In that trial a published
+  workflow ran the node against a fake Messages API: it sent `Authorization: Bearer` and `anthropic-version:
+  2026-10-21`, and passed the checked score to the next node.
+- 80 unit tests in four files: the screen 22, the answer 24, scoring 22, the node and credential 12.
