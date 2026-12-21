@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: lint, type check, build, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # isolated-vm comes in with n8n-workflow for n8n's own expression runtime. Nothing here runs it, so its native
+      # build is skipped, the same as on a laptop.
+      - run: npm ci --ignore-scripts
+      - name: lint (n8n's linter, strict)
+        run: npm run lint
+      - name: type check the tests and scripts
+        run: npm run typecheck
+      - run: npm run build
+      # No secrets and no network: every test fakes Claude.
+      - run: npm test
