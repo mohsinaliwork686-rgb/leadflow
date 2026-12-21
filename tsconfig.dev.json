@@ -1,0 +1,17 @@
+{
+	"//": "Type-checks the tests, the eval and the scripts (.mts files). The package itself builds from tsconfig.json.",
+	"compilerOptions": {
+		"strict": true,
+		"target": "es2022",
+		"lib": ["es2023"],
+		"module": "preserve",
+		"moduleResolution": "bundler",
+		"types": ["node"],
+		"noEmit": true,
+		"allowImportingTsExtensions": true,
+		"skipLibCheck": true,
+		"noUnusedLocals": true,
+		"forceConsistentCasingInFileNames": true
+	},
+	"include": ["test/**/*.mts", "vitest*.config.mts"]
+}
