@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { LeadflowAnthropicApi } from '../credentials/LeadflowAnthropicApi.credentials';
 import { LeadScore } from '../nodes/LeadScore/LeadScore.node';
-import { RULES, scoreResponse } from './fixtures.mts';
+import { replyResponse, RULES, scoreResponse } from './fixtures.mts';
 
 type Helper = (credential: string, request: IDataObject) => Promise<unknown>;
 
@@ -191,6 +191,62 @@ describe('LeadScore node, Score', () => {
 		const error = await new LeadScore().execute.call(context).catch((e: unknown) => e);
 		expect(error).toBeInstanceOf(NodeApiError);
 		expect((error as NodeApiError).httpCode).toBe('401');
+	});
+});
+
+describe('LeadScore node, Draft Reply', () => {
+	const replyParams =
+		(extra: IDataObject = {}) =>
+		() => ({
+			operation: 'draftReply',
+			businessName: 'Blue Ridge Garden Rooms',
+			senderName: 'Sam',
+			businessDetails: 'Garden offices from $14,000.',
+			missingInfo: ['Their budget', ' ', 'Where they live'],
+			...extra,
+		});
+
+	it('adds leadReply and sends one request through the credential', async () => {
+		const { output, helper } = await run({
+			items: [realLead],
+			params: replyParams(),
+			helper: async () => replyResponse('Your garden office', 'Hi Jordan, thanks for asking.'),
+		});
+		expect(helper).toHaveBeenCalledTimes(1);
+		expect(helper.mock.calls[0][0]).toBe('leadflowAnthropicApi');
+		expect(output[0].json.leadReply).toMatchObject({
+			status: 'drafted',
+			subject: 'Your garden office',
+			body: 'Hi Jordan, thanks for asking.',
+		});
+		expect(output[0].json.email).toBe('jordan@example.com');
+		expect(output[0].pairedItem).toEqual({ item: 0 });
+	});
+
+	it('asks for the missing information, from a list or from lines of text', async () => {
+		for (const missingInfo of [
+			['Their budget', ' ', 'Where they live'],
+			'Their budget\n\nWhere they live\n',
+		]) {
+			const { helper } = await run({
+				items: [realLead],
+				params: replyParams({ missingInfo }),
+				helper: async () => replyResponse('a', 'b'),
+			});
+			const body = helper.mock.calls[0][1].body as { messages: Array<{ content: string }> };
+			expect(body.messages[0].content).toContain('["Their budget","Where they live"]');
+		}
+	});
+
+	it('fails clearly when Business Name is empty, before any call', async () => {
+		const { context, helper } = fakeContext({
+			items: [realLead],
+			params: replyParams({ businessName: '' }),
+		});
+		const error = await new LeadScore().execute.call(context).catch((e: unknown) => e);
+		expect(error).toBeInstanceOf(NodeOperationError);
+		expect((error as NodeOperationError).message).toBe('Business Name is empty.');
+		expect(helper).not.toHaveBeenCalled();
 	});
 });
 
