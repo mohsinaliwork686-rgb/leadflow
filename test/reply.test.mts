@@ -18,7 +18,7 @@ const lead = toLead({
 });
 
 const context: ReplyContext = {
-	businessName: 'Blue Ridge Garden Rooms',
+	businessName: 'Fernhollow Garden Rooms',
 	senderName: 'Sam',
 	businessDetails: 'Garden offices from $14,000. We cover Buncombe and Madison counties.',
 	missingInfo: ['Their budget', 'When they want it built'],
@@ -40,7 +40,7 @@ describe('the reply request', () => {
 
 	it('gives the business details and the missing information, and keeps the enquiry in its tags', () => {
 		const prompt = request.messages[0].content;
-		expect(prompt).toContain('Blue Ridge Garden Rooms');
+		expect(prompt).toContain('Fernhollow Garden Rooms');
 		expect(prompt).toContain('Garden offices from $14,000.');
 		expect(prompt).toContain('["Their budget","When they want it built"]');
 		expect(prompt.match(/<\/enquiry>/g)).toHaveLength(1);

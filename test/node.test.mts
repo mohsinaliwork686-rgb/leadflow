@@ -199,7 +199,7 @@ describe('LeadScore node, Draft Reply', () => {
 		(extra: IDataObject = {}) =>
 		() => ({
 			operation: 'draftReply',
-			businessName: 'Blue Ridge Garden Rooms',
+			businessName: 'Fernhollow Garden Rooms',
 			senderName: 'Sam',
 			businessDetails: 'Garden offices from $14,000.',
 			missingInfo: ['Their budget', ' ', 'Where they live'],
