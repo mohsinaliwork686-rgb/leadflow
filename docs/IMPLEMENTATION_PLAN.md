@@ -280,3 +280,36 @@ publish workflow, the README (setup, what broke, results or "not run yet"), and 
   workflow ran the node against a fake Messages API: it sent `Authorization: Bearer` and `anthropic-version:
   2026-10-21`, and passed the checked score to the next node.
 - 80 unit tests in four files: the screen 22, the answer 24, scoring 22, the node and credential 12.
+
+**Day 2.**
+
+- **Draft Reply gets the missing information, not the reasons.** The plan passed both. The reasons are the
+  business's view of the lead ("budget under the $15,000 line"), and a reply built on them can tell a stranger they
+  were judged. The reply asks for what's missing and uses only the business details it's given. It refuses only an
+  empty enquiry; spam is Score's job.
+- **Deals are read, then updated or created, not upserted.** HubSpot has a deal batch upsert by unique property
+  (`POST /crm/objects/2026-09/0-3/batch/upsert`), which would be one call. But a new deal needs a stage, so an upsert
+  would set the stage on every repeat enquiry and move a deal a salesperson had moved on back to the first stage. The
+  update leaves the stage alone, and the static test checks it. The key is the lead's email, so a second enquiry
+  from the same address updates the same deal. Leads with no email stop before HubSpot, with refused ones.
+- **The fake HubSpot is strict on purpose.** It rejects unknown properties, keeps unique properties unique (a second
+  create fails), and refuses a plain contact create for a known email, so a workflow that duplicates fails the test
+  instead of passing it. Because of that, the n8n test has to run the setup workflow first, which it does, twice, to
+  show a second run changes nothing.
+- **Two things about running n8n's CLI next to a running n8n.** `/healthz` answers while n8n is still migrating its
+  database, and an `import:credentials` run then failed with `SQLITE_ERROR: duplicate column name: source`; the test
+  waits for `/healthz/readiness` instead. And `n8n execute` starts its own task broker on port 5679, which the
+  running n8n already holds, so CLI commands get `N8N_RUNNERS_BROKER_PORT=5690`.
+- **What the n8n test shows.** In n8n 2.49.9 with the packed package installed, all three workflows import and use
+  only node types and versions that n8n has; the setup workflow creates the six properties; the scoring workflow
+  publishes; an empty lead stops before Claude and HubSpot; a hot lead sent twice leaves one contact, one deal
+  (created once, updated once, stage unchanged), one link, a Slack message each time and a draft on the deal; a
+  cold lead gets its own deal and no Slack message; a spam lead reaches neither Claude nor HubSpot. It took 76
+  seconds on this Intel Mac with the image already pulled. It runs against fakes, so it proves the order and the
+  no-duplicates logic, not HubSpot's real behaviour or speed. The calls haven't been made against a real HubSpot
+  account yet; the association path uses the object type ids (`0-3`, `0-1`), which the docs allow but which is the
+  first thing to check with a test account.
+- **The rules gained blank lines.** Prettier formatted `eval/rules.md` into proper Markdown lists; the workflow ships
+  the same text, and a test keeps them equal.
+- 127 unit tests in eight files (the screen 22, the answer 24, scoring 22, the node and credential 15, replies 18,
+  the fake HubSpot 6, the workflows 16, the leads 4) and 5 n8n tests.
