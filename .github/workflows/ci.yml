@@ -29,3 +29,19 @@ jobs:
       - run: npm run build
       # No secrets and no network: every test fakes Claude.
       - run: npm test
+
+  n8n:
+    name: workflows in n8n (Docker)
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: docker pull n8nio/n8n:2.49.9
+      # A clean n8n 2.49.9 with the packed node installed, against fake Claude, HubSpot and Slack servers on the runner.
+      - run: npm run test:n8n
