@@ -1,0 +1,115 @@
+{
+	"id": "leadflowSetup001",
+	"name": "leadflow: HubSpot setup",
+	"nodes": [
+		{
+			"parameters": {
+				"content": "## Leadflow: HubSpot setup\nRun once, before the scoring workflow. Creates the six deal properties leadflow writes. `leadflow_key` is unique, which is what stops duplicate deals.\n\nNeeds a HubSpot App Token credential whose service key can write deal properties. Running it again is harmless: properties that already exist come back as errors and are skipped.",
+				"height": 220,
+				"width": 520,
+				"color": 7
+			},
+			"id": "c5e6c9d4-c922-4c62-ad20-4b8b6e30d127",
+			"name": "How to use it",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [-260, -320]
+		},
+		{
+			"parameters": {},
+			"id": "4b7b6622-06a7-4472-ae91-3ef9dc1f273a",
+			"name": "Run once",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"mode": "raw",
+				"jsonOutput": "{\n  \"hubspotBaseUrl\": \"https://api.hubapi.com\",\n  \"properties\": [\n    {\n      \"name\": \"leadflow_key\",\n      \"label\": \"Leadflow key\",\n      \"description\": \"The lead's email address. Leadflow finds the deal by it, so a second enquiry updates this deal instead of making another.\",\n      \"groupName\": \"dealinformation\",\n      \"type\": \"string\",\n      \"fieldType\": \"text\",\n      \"hasUniqueValue\": true\n    },\n    {\n      \"name\": \"leadflow_score\",\n      \"label\": \"Leadflow score\",\n      \"description\": \"The score from 0 to 100.\",\n      \"groupName\": \"dealinformation\",\n      \"type\": \"number\",\n      \"fieldType\": \"number\"\n    },\n    {\n      \"name\": \"leadflow_band\",\n      \"label\": \"Leadflow band\",\n      \"description\": \"Hot, warm or cold, from the thresholds in the workflow.\",\n      \"groupName\": \"dealinformation\",\n      \"type\": \"enumeration\",\n      \"fieldType\": \"select\",\n      \"options\": [\n        {\n          \"label\": \"Hot\",\n          \"value\": \"hot\",\n          \"displayOrder\": 0\n        },\n        {\n          \"label\": \"Warm\",\n          \"value\": \"warm\",\n          \"displayOrder\": 1\n        },\n        {\n          \"label\": \"Cold\",\n          \"value\": \"cold\",\n          \"displayOrder\": 2\n        }\n      ]\n    },\n    {\n      \"name\": \"leadflow_reasons\",\n      \"label\": \"Leadflow reasons\",\n      \"description\": \"Why the lead got its score, one reason per line.\",\n      \"groupName\": \"dealinformation\",\n      \"type\": \"string\",\n      \"fieldType\": \"textarea\"\n    },\n    {\n      \"name\": \"leadflow_missing\",\n      \"label\": \"Leadflow missing information\",\n      \"description\": \"What the enquiry did not say, one item per line.\",\n      \"groupName\": \"dealinformation\",\n      \"type\": \"string\",\n      \"fieldType\": \"textarea\"\n    },\n    {\n      \"name\": \"leadflow_draft\",\n      \"label\": \"Leadflow draft reply\",\n      \"description\": \"A first reply for a person to check, edit and send. Never sent automatically.\",\n      \"groupName\": \"dealinformation\",\n      \"type\": \"string\",\n      \"fieldType\": \"textarea\"\n    }\n  ]\n}",
+				"options": {}
+			},
+			"id": "c68b5b5e-d915-4cea-a4ab-e4367c0becd5",
+			"name": "Deal properties",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.5,
+			"position": [220, 0]
+		},
+		{
+			"parameters": {
+				"fieldToSplitOut": "properties",
+				"options": {}
+			},
+			"id": "d0f995cf-bd04-42e6-a847-01c23e28a0c3",
+			"name": "One per property",
+			"type": "n8n-nodes-base.splitOut",
+			"typeVersion": 1.1,
+			"position": [440, 0]
+		},
+		{
+			"parameters": {
+				"method": "POST",
+				"url": "={{ $('Deal properties').first().json.hubspotBaseUrl }}/crm/properties/2026-09/0-3",
+				"authentication": "predefinedCredentialType",
+				"nodeCredentialType": "hubspotAppToken",
+				"sendBody": true,
+				"specifyBody": "json",
+				"jsonBody": "={{ JSON.stringify($json) }}",
+				"options": {}
+			},
+			"id": "cad4d676-3569-41b6-a8c7-e5c145318386",
+			"name": "HubSpot: create property",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.5,
+			"position": [660, 0],
+			"credentials": {
+				"hubspotAppToken": {
+					"id": "leadflowHubspot1",
+					"name": "HubSpot service key"
+				}
+			},
+			"onError": "continueRegularOutput"
+		}
+	],
+	"connections": {
+		"Run once": {
+			"main": [
+				[
+					{
+						"node": "Deal properties",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Deal properties": {
+			"main": [
+				[
+					{
+						"node": "One per property",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"One per property": {
+			"main": [
+				[
+					{
+						"node": "HubSpot: create property",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	},
+	"pinData": {},
+	"active": false,
+	"tags": []
+}

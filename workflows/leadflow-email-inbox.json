@@ -1,0 +1,128 @@
+{
+	"id": "leadflowEmail001",
+	"name": "leadflow: enquiries by email",
+	"nodes": [
+		{
+			"parameters": {
+				"content": "## Leadflow: enquiries by email\nReads new mail from the enquiries inbox and sends each one to the scoring workflow, so form and email leads go through the same steps.\n\n1. Create an **IMAP** credential for the inbox.\n2. Set **webhookUrl** in **Lead from email** to the scoring workflow's production webhook URL.\n3. Publish.",
+				"height": 220,
+				"width": 520,
+				"color": 7
+			},
+			"id": "61712b4c-f0cf-4f85-af86-4625800020a6",
+			"name": "How to set it up",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [-260, -320]
+		},
+		{
+			"parameters": {
+				"mailbox": "INBOX",
+				"postProcessAction": "read",
+				"format": "simple",
+				"options": {}
+			},
+			"id": "1c6a2ba1-7ebe-4051-a0e2-8cd67eca7708",
+			"name": "New email",
+			"type": "n8n-nodes-base.emailReadImap",
+			"typeVersion": 2.2,
+			"position": [0, 0],
+			"credentials": {
+				"imap": {
+					"id": "leadflowImap0001",
+					"name": "Enquiries inbox"
+				}
+			}
+		},
+		{
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "541ad56b-7b3c-4a46-a099-2f1dd04905b7",
+							"name": "name",
+							"value": "={{ String($json.from ?? '').replace(/<[^>]*>/, '').replace(/\"/g, '').trim() }}",
+							"type": "string"
+						},
+						{
+							"id": "a69c8cde-9a6f-4469-afe2-040daf721574",
+							"name": "email",
+							"value": "={{ (String($json.from ?? '').match(/<([^>]+)>/) ?? [null, String($json.from ?? '')])[1].trim().toLowerCase() }}",
+							"type": "string"
+						},
+						{
+							"id": "67f71ccb-ca47-487b-a3f1-23fc14d98697",
+							"name": "message",
+							"value": "={{ [$json.subject, $json.textPlain].filter(Boolean).join('\\n\\n') }}",
+							"type": "string"
+						},
+						{
+							"id": "e3219682-43ed-4561-adf9-c55ec6308640",
+							"name": "source",
+							"value": "email",
+							"type": "string"
+						},
+						{
+							"id": "61cf209e-cc60-42f0-a375-d8bb99641118",
+							"name": "webhookUrl",
+							"value": "http://localhost:5678/webhook/leadflow/lead",
+							"type": "string"
+						}
+					]
+				},
+				"options": {}
+			},
+			"id": "2ec832bb-a7a9-44f5-a0b2-f7c1bffbe93b",
+			"name": "Lead from email",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.5,
+			"position": [220, 0]
+		},
+		{
+			"parameters": {
+				"method": "POST",
+				"url": "={{ $json.webhookUrl }}",
+				"sendBody": true,
+				"specifyBody": "json",
+				"jsonBody": "={{ JSON.stringify({ name: $json.name, email: $json.email, message: $json.message, source: $json.source }) }}",
+				"options": {}
+			},
+			"id": "98c00ed6-2694-47e4-a185-1aa94a3e4ae8",
+			"name": "Send to scoring",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.5,
+			"position": [440, 0]
+		}
+	],
+	"connections": {
+		"New email": {
+			"main": [
+				[
+					{
+						"node": "Lead from email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Lead from email": {
+			"main": [
+				[
+					{
+						"node": "Send to scoring",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	},
+	"pinData": {},
+	"active": false,
+	"tags": []
+}
