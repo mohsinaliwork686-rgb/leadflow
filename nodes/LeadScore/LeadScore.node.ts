@@ -17,9 +17,11 @@ import {
 	type SendRequest,
 } from './lib/claude';
 import { type Lead, toLead } from './lib/lead';
+import type { ModelSettings } from './lib/prompt';
+import { draftReply } from './lib/reply';
 import { scoreLead } from './lib/score';
 import { DEFAULT_SCREEN_OPTIONS, parsePhraseList } from './lib/screen';
-import { leadFields, scoreFields } from './LeadScoreDescription';
+import { leadFields, replyFields, scoreFields } from './LeadScoreDescription';
 
 export const CREDENTIAL_NAME = 'leadflowAnthropicApi';
 
@@ -67,11 +69,18 @@ export class LeadScore implements INodeType {
 						description: 'Score a lead against your rules, or refuse it if it is empty or spam',
 						action: 'Score a lead',
 					},
+					{
+						name: 'Draft Reply',
+						value: 'draftReply',
+						description: 'Write a first reply for a person to check and send. Nothing is sent.',
+						action: 'Draft a reply to a lead',
+					},
 				],
 				default: 'score',
 			},
 			...leadFields,
 			...scoreFields,
+			...replyFields,
 		],
 	};
 
@@ -83,6 +92,7 @@ export class LeadScore implements INodeType {
 
 		for (let i = 0; i < items.length; i++) {
 			try {
+				const operation = this.getNodeParameter('operation', i) as string;
 				const options = this.getNodeParameter('options', i, {}) as IDataObject;
 				const timeout = numberOption(options.timeout, 60000);
 				const send: SendRequest = async (body) =>
@@ -94,33 +104,48 @@ export class LeadScore implements INodeType {
 						json: true,
 						timeout,
 					});
-
 				const lead = readLead(this, i, options);
-				const result = await scoreLead(
-					lead,
-					{
-						rules: this.getNodeParameter('businessRules', i) as string,
-						thresholds: {
-							hot: this.getNodeParameter('hotThreshold', i) as number,
-							warm: this.getNodeParameter('warmThreshold', i) as number,
+				const model: ModelSettings = {
+					model: stringOption(options.model, DEFAULT_MODEL),
+					effort: stringOption(options.effort, 'low') as Effort,
+					maxTokens: numberOption(options.maxTokens, 2048),
+				};
+
+				let json: IDataObject;
+				if (operation === 'draftReply') {
+					const reply = await draftReply(
+						lead,
+						{
+							businessName: this.getNodeParameter('businessName', i, '') as string,
+							senderName: this.getNodeParameter('senderName', i, '') as string,
+							businessDetails: this.getNodeParameter('businessDetails', i, '') as string,
+							missingInfo: toList(this.getNodeParameter('missingInfo', i, [])),
 						},
-						model: {
-							model: stringOption(options.model, DEFAULT_MODEL),
-							effort: stringOption(options.effort, 'low') as Effort,
-							maxTokens: numberOption(options.maxTokens, 2048),
+						{ model },
+						send,
+					);
+					json = { ...items[i].json, leadReply: reply as unknown as IDataObject };
+				} else {
+					const score = await scoreLead(
+						lead,
+						{
+							rules: this.getNodeParameter('businessRules', i) as string,
+							thresholds: {
+								hot: this.getNodeParameter('hotThreshold', i) as number,
+								warm: this.getNodeParameter('warmThreshold', i) as number,
+							},
+							model,
+							screen: {
+								...DEFAULT_SCREEN_OPTIONS,
+								useBuiltInSpamPhrases: options.useBuiltInSpamPhrases !== false,
+								extraSpamPhrases: parsePhraseList(stringOption(options.extraSpamPhrases, '')),
+							},
 						},
-						screen: {
-							...DEFAULT_SCREEN_OPTIONS,
-							useBuiltInSpamPhrases: options.useBuiltInSpamPhrases !== false,
-							extraSpamPhrases: parsePhraseList(stringOption(options.extraSpamPhrases, '')),
-						},
-					},
-					send,
-				);
-				returnData.push({
-					json: { ...items[i].json, leadScore: result as unknown as IDataObject },
-					pairedItem: { item: i },
-				});
+						send,
+					);
+					json = { ...items[i].json, leadScore: score as unknown as IDataObject };
+				}
+				returnData.push({ json, pairedItem: { item: i } });
 			} catch (error) {
 				if (this.continueOnFail()) {
 					returnData.push({
@@ -153,6 +178,16 @@ function readLead(context: IExecuteFunctions, i: number, options: IDataObject): 
 		source: options.source,
 		honeypot: options.honeypot,
 	});
+}
+
+/** A list from Score's output, or text with one item per line. Blank items are dropped. */
+function toList(value: unknown): string[] {
+	const items = Array.isArray(value) ? value : typeof value === 'string' ? value.split('\n') : [];
+	return items
+		.filter((item): item is string => typeof item === 'string')
+		.map((item) => item.trim())
+		.filter((item) => item !== '')
+		.slice(0, 5);
 }
 
 function stringOption(value: unknown, fallback: string): string {

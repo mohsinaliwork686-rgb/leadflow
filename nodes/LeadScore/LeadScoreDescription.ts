@@ -2,6 +2,46 @@ import type { INodeProperties } from 'n8n-workflow';
 
 import { DEFAULT_MODEL } from './lib/claude';
 
+const effortOption: INodeProperties = {
+	displayName: 'Effort',
+	name: 'effort',
+	type: 'options',
+	options: [
+		{ name: 'Low', value: 'low' },
+		{ name: 'Medium', value: 'medium' },
+		{ name: 'High', value: 'high' },
+	],
+	default: 'low',
+	description: 'How much Claude thinks before answering. Higher costs more and takes longer.',
+};
+
+const maxTokensOption: INodeProperties = {
+	displayName: 'Max Tokens',
+	name: 'maxTokens',
+	type: 'number',
+	typeOptions: { minValue: 256, maxValue: 16000 },
+	default: 2048,
+	description:
+		"The most tokens Claude's answer may use, thinking included. The answer is checked, so a cut-off answer is an error, never used.",
+};
+
+const modelOption: INodeProperties = {
+	displayName: 'Model',
+	name: 'model',
+	type: 'string',
+	default: DEFAULT_MODEL,
+	description: 'The Claude model ID',
+};
+
+const timeoutOption: INodeProperties = {
+	displayName: 'Timeout',
+	name: 'timeout',
+	type: 'number',
+	typeOptions: { minValue: 1000 },
+	default: 60000,
+	description: 'How long to wait for Claude, in milliseconds',
+};
+
 /** The lead's own fields. The defaults read the same names from the incoming item. */
 export const leadFields: INodeProperties[] = [
 	{
@@ -89,18 +129,7 @@ export const scoreFields: INodeProperties[] = [
 		default: {},
 		displayOptions: { show: { resource: ['lead'], operation: ['score'] } },
 		options: [
-			{
-				displayName: 'Effort',
-				name: 'effort',
-				type: 'options',
-				options: [
-					{ name: 'Low', value: 'low' },
-					{ name: 'Medium', value: 'medium' },
-					{ name: 'High', value: 'high' },
-				],
-				default: 'low',
-				description: 'How much Claude thinks before answering. Higher costs more and takes longer.',
-			},
+			effortOption,
 			{
 				displayName: 'Extra Spam Phrases',
 				name: 'extraSpamPhrases',
@@ -118,22 +147,8 @@ export const scoreFields: INodeProperties[] = [
 				description:
 					"A hidden form field people can't see. If it has anything in it, a bot filled in the form and the lead is refused.",
 			},
-			{
-				displayName: 'Max Tokens',
-				name: 'maxTokens',
-				type: 'number',
-				typeOptions: { minValue: 256, maxValue: 16000 },
-				default: 2048,
-				description:
-					"The most tokens Claude's answer may use, thinking included. The answer is checked, so a cut-off answer is an error, not a score.",
-			},
-			{
-				displayName: 'Model',
-				name: 'model',
-				type: 'string',
-				default: DEFAULT_MODEL,
-				description: 'The Claude model ID',
-			},
+			maxTokensOption,
+			modelOption,
 			{
 				displayName: 'Source',
 				name: 'source',
@@ -142,14 +157,7 @@ export const scoreFields: INodeProperties[] = [
 				placeholder: 'website form',
 				description: 'Where the lead came from, if that matters to your rules',
 			},
-			{
-				displayName: 'Timeout',
-				name: 'timeout',
-				type: 'number',
-				typeOptions: { minValue: 1000 },
-				default: 60000,
-				description: 'How long to wait for Claude, in milliseconds',
-			},
+			timeoutOption,
 			{
 				displayName: 'Use Built-in Spam Phrases',
 				name: 'useBuiltInSpamPhrases',
@@ -159,5 +167,56 @@ export const scoreFields: INodeProperties[] = [
 					'Whether to refuse enquiries with phrases from mass-mailed pitches, such as "guest post" or "rank your website". Turn off if you sell those services.',
 			},
 		],
+	},
+];
+
+export const replyFields: INodeProperties[] = [
+	{
+		displayName: 'Business Name',
+		name: 'businessName',
+		type: 'string',
+		required: true,
+		default: '',
+		description: 'The business the reply comes from',
+		displayOptions: { show: { resource: ['lead'], operation: ['draftReply'] } },
+	},
+	{
+		displayName: 'Signed By',
+		name: 'senderName',
+		type: 'string',
+		required: true,
+		default: '',
+		description: 'The person who will check and send the reply',
+		displayOptions: { show: { resource: ['lead'], operation: ['draftReply'] } },
+	},
+	{
+		displayName: 'Business Details',
+		name: 'businessDetails',
+		type: 'string',
+		typeOptions: { rows: 6 },
+		default: '',
+		placeholder:
+			'Garden offices from $14,000. We cover Buncombe and Madison counties. Builds take six weeks.',
+		description:
+			'Facts the reply may use, such as prices, area and lead times. Claude is told to invent nothing beyond these.',
+		displayOptions: { show: { resource: ['lead'], operation: ['draftReply'] } },
+	},
+	{
+		displayName: 'Missing Information',
+		name: 'missingInfo',
+		type: 'string',
+		default: '={{ $json.leadScore.missingInfo }}',
+		description:
+			'What to ask the lead for: a list, or one item per line. The default reads it from a Score step before this one.',
+		displayOptions: { show: { resource: ['lead'], operation: ['draftReply'] } },
+	},
+	{
+		displayName: 'Options',
+		name: 'options',
+		type: 'collection',
+		placeholder: 'Add Option',
+		default: {},
+		displayOptions: { show: { resource: ['lead'], operation: ['draftReply'] } },
+		options: [effortOption, maxTokensOption, modelOption, timeoutOption],
 	},
 ];
