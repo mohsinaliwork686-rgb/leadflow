@@ -83,14 +83,19 @@ function checkSettings(options: ScoreOptions): void {
 			'Business Rules is empty. Write what makes a good lead for this business.',
 		);
 	}
-	const { maxTokens } = options.model;
+	checkModelSettings(options.model);
+}
+
+/** Shared by both operations: a bad model setting fails before any call. */
+export function checkModelSettings(settings: ModelSettings): void {
+	const { maxTokens } = settings;
 	if (!Number.isInteger(maxTokens) || maxTokens < 256 || maxTokens > 16000) {
 		throw new LeadflowError(
 			'settings',
 			`Max Tokens must be a whole number from 256 to 16000; got ${maxTokens}.`,
 		);
 	}
-	if (options.model.model.trim() === '') {
+	if (settings.model.trim() === '') {
 		throw new LeadflowError('settings', 'Model is empty.');
 	}
 }

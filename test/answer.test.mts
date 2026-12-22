@@ -102,7 +102,7 @@ describe('a malformed answer is a clear error, not a score', () => {
 		expect(error.kind).toBe('answer');
 		expect(error.message).toContain(problem);
 		expect(error.message).toMatch(
-			/^Claude's answer didn't match the expected shape: .*Nothing was scored\.$/,
+			/^Claude's answer didn't match the expected shape: .*The answer was not used\.$/,
 		);
 		expect(error.detail).toContain('Start of the answer:');
 	});
@@ -123,7 +123,7 @@ describe('a response that ended early is an error', () => {
 		const error = errorFrom(() => readModelText(response, 2048));
 		expect(error.kind).toBe('refusal');
 		expect(error.message).toBe(
-			'Claude declined to answer (cyber). Nothing was scored; a person should read this enquiry.',
+			'Claude declined to answer (cyber). A person should read this enquiry.',
 		);
 	});
 

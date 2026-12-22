@@ -52,7 +52,7 @@ export function readModelText(response: unknown, maxTokens: number): ModelText {
 		const category = typeof details.category === 'string' ? ` (${details.category})` : '';
 		throw new LeadflowError(
 			'refusal',
-			`Claude declined to answer${category}. Nothing was scored; a person should read this enquiry.`,
+			`Claude declined to answer${category}. A person should read this enquiry.`,
 		);
 	}
 	if (stopReason === 'max_tokens') {
@@ -141,7 +141,7 @@ export function malformed(problem: string, text: string): LeadflowError {
 	const start = text.length > 300 ? `${text.slice(0, 300)}...` : text;
 	return new LeadflowError(
 		'answer',
-		`Claude's answer didn't match the expected shape: ${problem}. Nothing was scored.`,
+		`Claude's answer didn't match the expected shape: ${problem}. The answer was not used.`,
 		`Start of the answer: ${start}`,
 	);
 }
