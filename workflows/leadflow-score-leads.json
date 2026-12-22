@@ -1,0 +1,667 @@
+{
+	"id": "leadflowScore001",
+	"name": "leadflow: score leads",
+	"nodes": [
+		{
+			"parameters": {
+				"content": "## Leadflow: score new leads\n1. Install the community node `n8n-nodes-leadscore` and create a **Leadflow Anthropic API** credential.\n2. Create a **HubSpot App Token** credential with a service key (contacts and deals read and write).\n3. Run the **leadflow: HubSpot setup** workflow once.\n4. Edit **Lead and settings**: your rules, thresholds, business details, deal stage and Slack webhook.\n5. Publish, and point your form at the webhook (POST JSON: name, email, company, phone, message; a hidden `website` field is the honeypot).\n\nRefused leads (empty, spam) and leads with no email stop at **Scored, with an email?**. Nothing is ever sent to the lead: the reply is saved on the deal as a draft.",
+				"height": 300,
+				"width": 620,
+				"color": 7
+			},
+			"id": "f1c0472a-5e67-4bca-a1cd-db5ba126e1fc",
+			"name": "How to set it up",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [-260, -420]
+		},
+		{
+			"parameters": {
+				"httpMethod": "POST",
+				"path": "leadflow/lead",
+				"responseMode": "onReceived",
+				"options": {}
+			},
+			"id": "69f73923-c75d-4608-a9ef-0e9b59efbab8",
+			"name": "Webhook",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2.2,
+			"position": [0, 0],
+			"webhookId": "1c9c2652-5c11-49ee-a4d8-f7a08d7ad037"
+		},
+		{
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "fee92720-d599-4ab7-ae90-643baa25db2b",
+							"name": "name",
+							"value": "={{ String($json.body.name ?? '').trim() }}",
+							"type": "string"
+						},
+						{
+							"id": "dca584dd-2b0a-4437-afef-3926a8fe47be",
+							"name": "email",
+							"value": "={{ String($json.body.email ?? '').trim().toLowerCase() }}",
+							"type": "string"
+						},
+						{
+							"id": "34854457-9bbc-4bba-a896-2444904c9481",
+							"name": "company",
+							"value": "={{ String($json.body.company ?? '').trim() }}",
+							"type": "string"
+						},
+						{
+							"id": "ac051e33-6cc9-4b7b-aeae-0542e3d8f234",
+							"name": "phone",
+							"value": "={{ String($json.body.phone ?? '').trim() }}",
+							"type": "string"
+						},
+						{
+							"id": "d44256bd-fcd3-4036-ab45-d4f94fdfea76",
+							"name": "message",
+							"value": "={{ String($json.body.message ?? '') }}",
+							"type": "string"
+						},
+						{
+							"id": "58541633-6cf5-473c-a88a-1b6c9f110d83",
+							"name": "source",
+							"value": "={{ String($json.body.source ?? 'website form') }}",
+							"type": "string"
+						},
+						{
+							"id": "0d949f29-ce32-492f-a022-5a3dcd1fc2d1",
+							"name": "honeypot",
+							"value": "={{ String($json.body.website ?? '') }}",
+							"type": "string"
+						},
+						{
+							"id": "d287660a-1603-4a65-a03a-59f4ad6cd60f",
+							"name": "businessRules",
+							"value": "Fernhollow Garden Rooms builds insulated garden rooms: home offices, studios, gyms and guest rooms, put up in the back yard of a house. We work in Buncombe, Henderson, Madison and Haywood counties in western North Carolina. Prices start at $14,000; most rooms cost $18,000 to $45,000. A build takes about eight weeks from the deposit.\n\nHot: all four of these.\n- In our area: the enquiry names a town or county we cover (Asheville, Weaverville, Black Mountain, Swannanoa, Fairview, Arden, Candler, Leicester, Woodfin, Hendersonville, Fletcher, Mills River, Mars Hill, Marshall, Waynesville, Canton, Clyde, Maggie Valley, or one of the four counties).\n- Something we build: a garden room, office, studio, gym or guest room for a house.\n- A budget of $15,000 or more.\n- They want it within six months.\n\nWarm: something we build and nothing that rules it out, but one or more of these:\n- the area, the budget or the timing isn't stated;\n- a budget of $10,000 to $14,999;\n- they want it more than six months from now.\n\nCold: any of these.\n- Outside our area.\n- Something we don't build: house extensions, plain storage sheds, bathrooms or anything with plumbing, decks, commercial buildings.\n- A budget under $10,000.\n- Not a customer: selling to us, job applications, surveys, partnership pitches.",
+							"type": "string"
+						},
+						{
+							"id": "77b0f24b-72a7-4936-aa21-99ad55ebeefc",
+							"name": "hotThreshold",
+							"value": 70,
+							"type": "number"
+						},
+						{
+							"id": "63fa56b5-17f6-449f-a8ea-7e6e0f1f4fe7",
+							"name": "warmThreshold",
+							"value": 40,
+							"type": "number"
+						},
+						{
+							"id": "8adddbed-1222-411c-a92a-bb380261f181",
+							"name": "businessName",
+							"value": "Fernhollow Garden Rooms",
+							"type": "string"
+						},
+						{
+							"id": "7072c4f8-d2d6-4844-a2db-c1ec875562bd",
+							"name": "senderName",
+							"value": "Sam",
+							"type": "string"
+						},
+						{
+							"id": "35263d44-32b6-4137-a872-1d4ff9e2a229",
+							"name": "businessDetails",
+							"value": "Garden rooms from $14,000; most cost $18,000 to $45,000. We cover Buncombe, Henderson, Madison and Haywood counties. A build takes about eight weeks from the deposit. A free site visit comes before any quote.",
+							"type": "string"
+						},
+						{
+							"id": "556c823d-99c3-4483-a441-2993720a4c17",
+							"name": "hubspotBaseUrl",
+							"value": "https://api.hubapi.com",
+							"type": "string"
+						},
+						{
+							"id": "ed473a46-1990-47ac-ada7-4f7bcb7c3049",
+							"name": "dealPipeline",
+							"value": "default",
+							"type": "string"
+						},
+						{
+							"id": "8a00f54c-6d93-4b5a-afa9-0dbff5fd07d3",
+							"name": "dealStage",
+							"value": "appointmentscheduled",
+							"type": "string"
+						},
+						{
+							"id": "aac0f9ec-3563-495c-a370-b850fe13161f",
+							"name": "slackWebhookUrl",
+							"value": "",
+							"type": "string"
+						}
+					]
+				},
+				"options": {}
+			},
+			"id": "6cd50222-8fda-4882-a9c6-32eb4cf74acc",
+			"name": "Lead and settings",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.5,
+			"position": [220, 0]
+		},
+		{
+			"parameters": {
+				"resource": "lead",
+				"operation": "score",
+				"name": "={{ $json.name }}",
+				"email": "={{ $json.email }}",
+				"company": "={{ $json.company }}",
+				"phone": "={{ $json.phone }}",
+				"message": "={{ $json.message }}",
+				"businessRules": "={{ $json.businessRules }}",
+				"hotThreshold": "={{ $json.hotThreshold }}",
+				"warmThreshold": "={{ $json.warmThreshold }}",
+				"options": {
+					"source": "={{ $json.source }}",
+					"honeypot": "={{ $json.honeypot }}"
+				}
+			},
+			"id": "5ca07c6c-98a7-4bd4-abf4-963d42eec8d0",
+			"name": "Score",
+			"type": "n8n-nodes-leadscore.leadScore",
+			"typeVersion": 1,
+			"position": [440, 0],
+			"credentials": {
+				"leadflowAnthropicApi": {
+					"id": "leadflowClaude01",
+					"name": "Leadflow Anthropic API"
+				}
+			}
+		},
+		{
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": true,
+						"leftValue": "",
+						"typeValidation": "strict",
+						"version": 4
+					},
+					"conditions": [
+						{
+							"id": "ec3d762c-8f1a-4b00-a55a-9a4e28511cd8",
+							"leftValue": "={{ $json.leadScore.status }}",
+							"rightValue": "scored",
+							"operator": {
+								"type": "string",
+								"operation": "equals"
+							}
+						},
+						{
+							"id": "840768e9-7f41-404a-a7dc-fdc3183f281b",
+							"leftValue": "={{ $json.email }}",
+							"rightValue": "",
+							"operator": {
+								"type": "string",
+								"operation": "notEmpty",
+								"singleValue": true
+							}
+						}
+					],
+					"combinator": "and"
+				},
+				"options": {}
+			},
+			"id": "e63b71e3-0aac-40d3-a670-957b0c8db007",
+			"name": "Scored, with an email?",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2.4,
+			"position": [660, 0]
+		},
+		{
+			"parameters": {
+				"method": "POST",
+				"url": "={{ $('Lead and settings').item.json.hubspotBaseUrl }}/crm/objects/2026-09/contacts/batch/upsert",
+				"authentication": "predefinedCredentialType",
+				"nodeCredentialType": "hubspotAppToken",
+				"sendBody": true,
+				"specifyBody": "json",
+				"jsonBody": "={{ JSON.stringify({ inputs: [{ id: $('Lead and settings').item.json.email, idProperty: 'email', properties: Object.fromEntries(Object.entries({ email: $('Lead and settings').item.json.email, firstname: $('Lead and settings').item.json.name.split(' ')[0], lastname: $('Lead and settings').item.json.name.split(' ').slice(1).join(' '), company: $('Lead and settings').item.json.company, phone: $('Lead and settings').item.json.phone }).filter(([, value]) => value !== '')) }] }) }}",
+				"options": {}
+			},
+			"id": "e240f5a8-60ee-48fa-a1e9-cf4c1319d408",
+			"name": "HubSpot: upsert contact",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.5,
+			"position": [880, -100],
+			"credentials": {
+				"hubspotAppToken": {
+					"id": "leadflowHubspot1",
+					"name": "HubSpot service key"
+				}
+			}
+		},
+		{
+			"parameters": {
+				"method": "GET",
+				"url": "={{ $('Lead and settings').item.json.hubspotBaseUrl }}/crm/objects/2026-09/0-3/{{ encodeURIComponent($('Lead and settings').item.json.email) }}",
+				"authentication": "predefinedCredentialType",
+				"nodeCredentialType": "hubspotAppToken",
+				"sendQuery": true,
+				"queryParameters": {
+					"parameters": [
+						{
+							"name": "idProperty",
+							"value": "leadflow_key"
+						},
+						{
+							"name": "properties",
+							"value": "dealname,dealstage,leadflow_key"
+						}
+					]
+				},
+				"options": {
+					"response": {
+						"response": {
+							"fullResponse": true,
+							"neverError": true
+						}
+					}
+				}
+			},
+			"id": "67111bdc-cc9b-4c39-a142-e20285b68e50",
+			"name": "HubSpot: find deal",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.5,
+			"position": [1100, -100],
+			"credentials": {
+				"hubspotAppToken": {
+					"id": "leadflowHubspot1",
+					"name": "HubSpot service key"
+				}
+			}
+		},
+		{
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": true,
+						"leftValue": "",
+						"typeValidation": "strict",
+						"version": 4
+					},
+					"conditions": [
+						{
+							"id": "67754798-e61d-4609-af85-c8ab7b0a4bce",
+							"leftValue": "={{ $json.statusCode }}",
+							"rightValue": 200,
+							"operator": {
+								"type": "number",
+								"operation": "equals"
+							}
+						}
+					],
+					"combinator": "and"
+				},
+				"options": {}
+			},
+			"id": "140fa3db-241a-4e81-acae-d48eeb3f39b9",
+			"name": "Deal exists?",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2.4,
+			"position": [1320, -100]
+		},
+		{
+			"parameters": {
+				"method": "PATCH",
+				"url": "={{ $('Lead and settings').item.json.hubspotBaseUrl }}/crm/objects/2026-09/0-3/{{ $json.body.id }}",
+				"authentication": "predefinedCredentialType",
+				"nodeCredentialType": "hubspotAppToken",
+				"sendBody": true,
+				"specifyBody": "json",
+				"jsonBody": "={{ JSON.stringify({ properties: { leadflow_score: String($('Score').item.json.leadScore.score), leadflow_band: $('Score').item.json.leadScore.band, leadflow_reasons: $('Score').item.json.leadScore.reasons.join('\\n'), leadflow_missing: $('Score').item.json.leadScore.missingInfo.join('\\n') } }) }}",
+				"options": {}
+			},
+			"id": "e1ee87dc-3c98-4f3e-ac61-172ae31effd8",
+			"name": "HubSpot: update deal",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.5,
+			"position": [1540, -200],
+			"credentials": {
+				"hubspotAppToken": {
+					"id": "leadflowHubspot1",
+					"name": "HubSpot service key"
+				}
+			}
+		},
+		{
+			"parameters": {
+				"method": "POST",
+				"url": "={{ $('Lead and settings').item.json.hubspotBaseUrl }}/crm/objects/2026-09/0-3",
+				"authentication": "predefinedCredentialType",
+				"nodeCredentialType": "hubspotAppToken",
+				"sendBody": true,
+				"specifyBody": "json",
+				"jsonBody": "={{ JSON.stringify({ properties: { dealname: [$('Lead and settings').item.json.name || $('Lead and settings').item.json.email, $('Lead and settings').item.json.company].filter(Boolean).join(', ') + ' (' + $('Lead and settings').item.json.source + ')', pipeline: $('Lead and settings').item.json.dealPipeline, dealstage: $('Lead and settings').item.json.dealStage, leadflow_key: $('Lead and settings').item.json.email, leadflow_score: String($('Score').item.json.leadScore.score), leadflow_band: $('Score').item.json.leadScore.band, leadflow_reasons: $('Score').item.json.leadScore.reasons.join('\\n'), leadflow_missing: $('Score').item.json.leadScore.missingInfo.join('\\n') } }) }}",
+				"options": {}
+			},
+			"id": "2a168d6e-e368-4b2d-a35f-325dff546665",
+			"name": "HubSpot: create deal",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.5,
+			"position": [1540, 0],
+			"credentials": {
+				"hubspotAppToken": {
+					"id": "leadflowHubspot1",
+					"name": "HubSpot service key"
+				}
+			}
+		},
+		{
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "a3e469e0-2f89-4d6c-a998-e20d1057fbaa",
+							"name": "dealId",
+							"value": "={{ $json.id }}",
+							"type": "string"
+						}
+					]
+				},
+				"options": {}
+			},
+			"id": "fedf56a2-2b08-4804-ac28-162ff8ebbd62",
+			"name": "Deal",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.5,
+			"position": [1760, -100]
+		},
+		{
+			"parameters": {
+				"method": "PUT",
+				"url": "={{ $('Lead and settings').item.json.hubspotBaseUrl }}/crm/objects/2026-09/0-3/{{ $json.dealId }}/associations/default/0-1/{{ $('HubSpot: upsert contact').item.json.results[0].id }}",
+				"authentication": "predefinedCredentialType",
+				"nodeCredentialType": "hubspotAppToken",
+				"options": {}
+			},
+			"id": "7977d81e-a2eb-44a6-a00b-10d22bffa6d0",
+			"name": "HubSpot: link deal and contact",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.5,
+			"position": [1980, -100],
+			"credentials": {
+				"hubspotAppToken": {
+					"id": "leadflowHubspot1",
+					"name": "HubSpot service key"
+				}
+			}
+		},
+		{
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": true,
+						"leftValue": "",
+						"typeValidation": "strict",
+						"version": 4
+					},
+					"conditions": [
+						{
+							"id": "0239da4f-5f2f-40e5-afde-bac5ba846ab2",
+							"leftValue": "={{ $('Score').item.json.leadScore.band }}",
+							"rightValue": "hot",
+							"operator": {
+								"type": "string",
+								"operation": "equals"
+							}
+						},
+						{
+							"id": "82b19c2c-2a85-4a83-a5cd-fc729f300d4a",
+							"leftValue": "={{ $('Lead and settings').item.json.slackWebhookUrl }}",
+							"rightValue": "",
+							"operator": {
+								"type": "string",
+								"operation": "notEmpty",
+								"singleValue": true
+							}
+						}
+					],
+					"combinator": "and"
+				},
+				"options": {}
+			},
+			"id": "5b145c68-9454-4832-ade6-ec904d07d9ce",
+			"name": "Hot, with Slack set?",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2.4,
+			"position": [2200, -200]
+		},
+		{
+			"parameters": {
+				"method": "POST",
+				"url": "={{ $('Lead and settings').item.json.slackWebhookUrl }}",
+				"sendBody": true,
+				"specifyBody": "json",
+				"jsonBody": "={{ JSON.stringify({ text: 'Hot lead (' + $('Score').item.json.leadScore.score + '): ' + [$('Lead and settings').item.json.name, $('Lead and settings').item.json.email, $('Lead and settings').item.json.phone].filter(Boolean).join(', ') + '\\n' + $('Score').item.json.leadScore.reasons.map(reason => '• ' + reason).join('\\n') + ($('Score').item.json.leadScore.missingInfo.length ? '\\nStill to ask: ' + $('Score').item.json.leadScore.missingInfo.join('; ') : '') }) }}",
+				"options": {}
+			},
+			"id": "92661744-ea1f-4268-aaaf-ed94c059f4e4",
+			"name": "Slack: hot lead",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.5,
+			"position": [2420, -300]
+		},
+		{
+			"parameters": {
+				"resource": "lead",
+				"operation": "draftReply",
+				"name": "={{ $('Lead and settings').item.json.name }}",
+				"email": "={{ $('Lead and settings').item.json.email }}",
+				"company": "={{ $('Lead and settings').item.json.company }}",
+				"phone": "={{ $('Lead and settings').item.json.phone }}",
+				"message": "={{ $('Lead and settings').item.json.message }}",
+				"businessName": "={{ $('Lead and settings').item.json.businessName }}",
+				"senderName": "={{ $('Lead and settings').item.json.senderName }}",
+				"businessDetails": "={{ $('Lead and settings').item.json.businessDetails }}",
+				"missingInfo": "={{ $('Score').item.json.leadScore.missingInfo }}",
+				"options": {}
+			},
+			"id": "8e26df0a-d6f4-4b05-a5ae-3161bb515ceb",
+			"name": "Draft reply",
+			"type": "n8n-nodes-leadscore.leadScore",
+			"typeVersion": 1,
+			"position": [2200, 0],
+			"credentials": {
+				"leadflowAnthropicApi": {
+					"id": "leadflowClaude01",
+					"name": "Leadflow Anthropic API"
+				}
+			}
+		},
+		{
+			"parameters": {
+				"method": "PATCH",
+				"url": "={{ $('Lead and settings').item.json.hubspotBaseUrl }}/crm/objects/2026-09/0-3/{{ $('Deal').item.json.dealId }}",
+				"authentication": "predefinedCredentialType",
+				"nodeCredentialType": "hubspotAppToken",
+				"sendBody": true,
+				"specifyBody": "json",
+				"jsonBody": "={{ JSON.stringify({ properties: { leadflow_draft: 'Subject: ' + $json.leadReply.subject + '\\n\\n' + $json.leadReply.body } }) }}",
+				"options": {}
+			},
+			"id": "1b346122-9f31-4304-ace7-67c8573b3dba",
+			"name": "HubSpot: save draft on deal",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.5,
+			"position": [2420, 0],
+			"credentials": {
+				"hubspotAppToken": {
+					"id": "leadflowHubspot1",
+					"name": "HubSpot service key"
+				}
+			}
+		}
+	],
+	"connections": {
+		"Webhook": {
+			"main": [
+				[
+					{
+						"node": "Lead and settings",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Lead and settings": {
+			"main": [
+				[
+					{
+						"node": "Score",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Score": {
+			"main": [
+				[
+					{
+						"node": "Scored, with an email?",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Scored, with an email?": {
+			"main": [
+				[
+					{
+						"node": "HubSpot: upsert contact",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"HubSpot: upsert contact": {
+			"main": [
+				[
+					{
+						"node": "HubSpot: find deal",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"HubSpot: find deal": {
+			"main": [
+				[
+					{
+						"node": "Deal exists?",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Deal exists?": {
+			"main": [
+				[
+					{
+						"node": "HubSpot: update deal",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "HubSpot: create deal",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"HubSpot: update deal": {
+			"main": [
+				[
+					{
+						"node": "Deal",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"HubSpot: create deal": {
+			"main": [
+				[
+					{
+						"node": "Deal",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Deal": {
+			"main": [
+				[
+					{
+						"node": "HubSpot: link deal and contact",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"HubSpot: link deal and contact": {
+			"main": [
+				[
+					{
+						"node": "Hot, with Slack set?",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Draft reply",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Hot, with Slack set?": {
+			"main": [
+				[
+					{
+						"node": "Slack: hot lead",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Draft reply": {
+			"main": [
+				[
+					{
+						"node": "HubSpot: save draft on deal",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	},
+	"pinData": {},
+	"active": false,
+	"tags": []
+}
