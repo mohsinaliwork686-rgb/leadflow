@@ -31,3 +31,7 @@ export function scoreResponse(
 
 export const RULES =
 	'Hot: budget of $15,000 or more, in Buncombe County, wants it within three months.\nCold: outside the area.';
+
+export function replyResponse(subject: string, body: string) {
+	return messageResponse(JSON.stringify({ subject, body }));
+}
