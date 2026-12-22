@@ -9,6 +9,8 @@ export interface RecordedRequest {
 	query: URLSearchParams;
 	headers: IncomingMessage['headers'];
 	body: unknown;
+	/** The status the fake answered with. */
+	status?: number;
 }
 
 export interface FakeResponse {
@@ -73,6 +75,7 @@ export async function startFake(handler: Handler, host = fakeHost()): Promise<Fa
 					: contentType === 'application/json'
 						? JSON.stringify(response.body)
 						: String(response.body);
+			recorded.status = response.status;
 			res.writeHead(response.status, { 'content-type': contentType });
 			res.end(payload);
 		});

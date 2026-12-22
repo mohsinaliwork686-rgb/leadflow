@@ -28,6 +28,7 @@
 		"lint:fix": "n8n-node lint --fix",
 		"typecheck": "tsc -p tsconfig.dev.json",
 		"test": "vitest run",
+		"test:n8n": "vitest run --config vitest.n8n.config.mts",
 		"release": "n8n-node release",
 		"prepublishOnly": "n8n-node prerelease"
 	},

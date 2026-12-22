@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
-// Unit tests: no network, no Docker, no key.
+// Unit tests: no network, no Docker, no key. The n8n-in-Docker tests have their own config, vitest.n8n.config.mts.
 export default defineConfig({
 	resolve: {
 		// n8n loads the built node with require(), so tests use n8n-workflow's CommonJS build too.
@@ -16,6 +16,6 @@ export default defineConfig({
 	},
 	test: {
 		include: ['test/**/*.test.mts'],
-		exclude: ['node_modules/**', 'dist/**'],
+		exclude: ['test/n8n/**', 'node_modules/**', 'dist/**'],
 	},
 });
