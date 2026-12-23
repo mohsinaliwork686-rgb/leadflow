@@ -29,6 +29,9 @@
 		"typecheck": "tsc -p tsconfig.dev.json",
 		"test": "vitest run",
 		"test:n8n": "vitest run --config vitest.n8n.config.mts",
+		"eval:plan": "node eval/run.mts --plan",
+		"eval": "node eval/run.mts",
+		"eval:readme": "node eval/fill-readme.mts",
 		"release": "n8n-node release",
 		"prepublishOnly": "n8n-node prerelease"
 	},
