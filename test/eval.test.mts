@@ -271,4 +271,17 @@ describe('eval/run.mts', () => {
 		expect(runFile.summary.costPerScoredLeadUsd).toBeCloseTo(0.000195, 10);
 		expect(readFileSync(join(out, 'latest.md'), 'utf8')).toContain(resultLine(runFile));
 	});
+
+	it('stops at the first answer every call would get, such as a rejected key', async () => {
+		const before = fake.requests.length;
+		const result = await runEval([], { ANTHROPIC_API_KEY: 'not-the-key' });
+		expect(result.code).toBe(1);
+		expect(fake.requests).toHaveLength(before + 1);
+		const runFile = JSON.parse(readFileSync(join(out, 'latest.json'), 'utf8')) as RunFile;
+		expect(runFile.stoppedEarly).toMatch(
+			/^the API answered HTTP 401: invalid api key for L\d{3}, which every call would get$/,
+		);
+		expect(runFile.summary).toMatchObject({ scored: 0, errors: 1, calls: 1 });
+		expect(result.stdout).toContain(`The run stopped early: ${runFile.stoppedEarly}.`);
+	});
 });

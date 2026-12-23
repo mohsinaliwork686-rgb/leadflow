@@ -37,6 +37,11 @@ type ClaudeLib = typeof import('../nodes/LeadScore/lib/claude');
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const THRESHOLDS = { hot: 70, warm: 40 };
 const RETRY_STATUSES = [429, 500, 502, 503, 529];
+// Answers every later call would get too: a malformed request, a rejected key, no permission, an unknown model.
+// The run stops at the first one instead of recording the same error for every lead.
+const STOP_STATUSES = [400, 401, 403, 404];
+
+class StopRun extends Error {}
 
 function fail(message: string, code = 2): never {
 	console.error(`eval: ${message}`);
@@ -193,7 +198,8 @@ for (const row of planned) {
 				await new Promise((resolve) => setTimeout(resolve, Math.min(30, Math.max(1, wait)) * 1000));
 				continue;
 			}
-			throw new Error(`HTTP ${response.status}: ${json?.error?.message ?? text.slice(0, 200)}`);
+			const message = `HTTP ${response.status}: ${json?.error?.message ?? text.slice(0, 200)}`;
+			throw STOP_STATUSES.includes(response.status) ? new StopRun(message) : new Error(message);
 		}
 	};
 
@@ -228,6 +234,9 @@ for (const row of planned) {
 			error: (error as Error).message,
 			calls: leadCalls,
 		};
+		if (error instanceof StopRun) {
+			stoppedEarly = `the API answered ${error.message} for ${row.id}, which every call would get`;
+		}
 	}
 	if (leadCalls > 0) {
 		result.usage = usage;
@@ -238,6 +247,7 @@ for (const row of planned) {
 	process.stdout.write(
 		`${row.id} ${row.label.padEnd(6)} -> ${result.outcome}${result.score === undefined ? '' : ` ${result.score}`}\n`,
 	);
+	if (stoppedEarly) break;
 }
 
 const run: RunFile = {

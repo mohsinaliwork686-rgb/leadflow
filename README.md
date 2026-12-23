@@ -128,7 +128,8 @@ unset ANTHROPIC_API_KEY
 
 It refuses to start without the key, prints an upper bound on cost before the first call and refuses if that is
 over the budget (default $0.50; with the defaults the plan prints an upper bound of $0.1874), never makes more than
-120 calls, and scores one lead at a time. Cost is worked out from the `usage` each response returns, at the
+120 calls, scores one lead at a time, and stops at the first answer every call would get, such as a rejected key, so
+a run of errors never becomes a result. Cost is worked out from the `usage` each response returns, at the
 published [Haiku 5.5 prices](https://platform.claude.com/docs/en/about-claude/pricing) of $0.10 per million input
 tokens and $0.50 per million output tokens.
 
