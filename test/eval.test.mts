@@ -192,6 +192,16 @@ describe('filling the README', () => {
 	it('refuses a README without the markers', () => {
 		expect(() => fillReadme('# no markers', runFile())).toThrow('README.md has no');
 	});
+
+	it("finds both pairs of markers in the project's README, once each", () => {
+		const projectReadme = readFileSync(join(ROOT, 'README.md'), 'utf8');
+		for (const marker of [...MARKERS.line, ...MARKERS.section]) {
+			expect(projectReadme.split(marker)).toHaveLength(2);
+		}
+		const filled = fillReadme(projectReadme, runFile());
+		expect(filled).toContain(resultLine(runFile()));
+		expect(filled.split('\n').length).toBeGreaterThan(projectReadme.split('\n').length);
+	});
 });
 
 describe('eval/run.mts', () => {
