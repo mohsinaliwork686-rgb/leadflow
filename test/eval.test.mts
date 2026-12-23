@@ -1,6 +1,13 @@
-// The eval's arithmetic and the README it fills, on made-up results.
+// The eval runner and its arithmetic, offline: the runner is pointed at the fake Messages API, so no key and no
+// money. Needs `npm run build` first, because the runner uses the built node code.
 
-import { describe, expect, it } from 'vitest';
+import { execFile } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import {
 	costUsd,
@@ -11,7 +18,11 @@ import {
 	summarise,
 } from '../eval/metrics.mts';
 import { fillReadme, MARKERS, resultLine, type RunFile } from '../eval/report.mts';
+import { startFakeAnthropic } from './fakes/anthropic.mts';
+import type { FakeServer } from './fakes/server.mts';
 
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
+const run = promisify(execFile);
 const usage = (inputTokens: number, outputTokens: number) => ({
 	inputTokens,
 	outputTokens,
@@ -180,5 +191,74 @@ describe('filling the README', () => {
 
 	it('refuses a README without the markers', () => {
 		expect(() => fillReadme('# no markers', runFile())).toThrow('README.md has no');
+	});
+});
+
+describe('eval/run.mts', () => {
+	const KEY = 'test-eval-key';
+	let fake: FakeServer;
+	let out: string;
+
+	beforeAll(async () => {
+		if (!existsSync(join(ROOT, 'dist/nodes/LeadScore/lib/score.js')))
+			throw new Error('Build first: npm run build');
+		fake = await startFakeAnthropic({
+			apiKey: KEY,
+			host: '127.0.0.1',
+			score: (enquiry) => (enquiry.includes('$') ? 80 : 30),
+		});
+		out = mkdtempSync(join(tmpdir(), 'leadflow-eval-'));
+	});
+	afterAll(async () => {
+		await fake.close();
+		rmSync(out, { recursive: true, force: true });
+	});
+
+	const runEval = async (args: string[], env: Record<string, string>) =>
+		await run(process.execPath, ['eval/run.mts', '--base-url', fake.url, '--out', out, ...args], {
+			cwd: ROOT,
+			env,
+		}).then(
+			(result) => ({ code: 0, ...result }),
+			(error: { code: number; stdout: string; stderr: string }) => error,
+		);
+
+	it('refuses to start without ANTHROPIC_API_KEY, and sends nothing', async () => {
+		const result = await runEval([], {});
+		expect(result.code).toBe(2);
+		expect(result.stderr).toContain('ANTHROPIC_API_KEY is not set, so nothing was sent.');
+		expect(fake.requests).toHaveLength(0);
+	});
+
+	it('refuses when the upper bound on cost is over the budget, and sends nothing', async () => {
+		const result = await runEval(['--budget', '0.01'], { ANTHROPIC_API_KEY: KEY });
+		expect(result.code).toBe(2);
+		expect(result.stdout).toMatch(/Upper bound on cost: \$0\.\d{4}/);
+		expect(result.stderr).toContain('the upper bound is over the budget. Nothing was sent.');
+		expect(fake.requests).toHaveLength(0);
+	});
+
+	it('scores every lead the screen lets through, once, and writes consistent results', async () => {
+		const result = await runEval([], { ANTHROPIC_API_KEY: KEY });
+		expect(result.code).toBe(0);
+		expect(fake.requests).toHaveLength(88);
+		expect(
+			fake.requests.every((request) => request.headers.authorization === `Bearer ${KEY}`),
+		).toBe(true);
+
+		const text = readFileSync(join(out, 'latest.json'), 'utf8');
+		expect(text).not.toContain(KEY);
+		const runFile = JSON.parse(text) as RunFile;
+		expect(runFile.results).toHaveLength(100);
+		expect(runFile.results.filter((lead) => lead.outcome === 'refuse')).toHaveLength(12);
+		expect(
+			runFile.results.filter((lead) => lead.outcome === 'refuse').every((lead) => lead.calls === 0),
+		).toBe(true);
+		const agreed = runFile.results.filter((lead) => lead.outcome === lead.label).length;
+		expect(runFile.summary).toMatchObject({ leads: 100, agreed, scored: 88, errors: 0, calls: 88 });
+		// The fake reports 1,200 input and 150 output tokens per call.
+		expect(runFile.summary.totalCostUsd).toBeCloseTo(88 * 0.000195, 10);
+		expect(runFile.summary.costPerScoredLeadUsd).toBeCloseTo(0.000195, 10);
+		expect(readFileSync(join(out, 'latest.md'), 'utf8')).toContain(resultLine(runFile));
 	});
 });
