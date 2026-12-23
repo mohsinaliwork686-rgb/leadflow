@@ -31,3 +31,10 @@ are real places, because the rules are about where the work is.
 
 `test/leads.test.mts` checks the file: 100 unique ids, the counts above, only reserved domains and numbers, and that
 the leads labelled `refuse` are exactly the ones the screen refuses.
+
+## Running it
+
+See [The eval](../README.md#the-eval) in the main README. In short: `npm run build`, export `ANTHROPIC_API_KEY` in
+the shell, `npm run eval:plan` to see what it would send, `npm run eval`, then `npm run eval:readme`. Results go to
+`eval/results/latest.json` (every lead, its outcome, score, reasons, usage, cost and time) and `latest.md` (the
+summary and every lead where the node and the label differ).
