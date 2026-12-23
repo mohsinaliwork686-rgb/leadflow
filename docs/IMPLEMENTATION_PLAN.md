@@ -313,3 +313,42 @@ publish workflow, the README (setup, what broke, results or "not run yet"), and 
   the same text, and a test keeps them equal.
 - 127 unit tests in eight files (the screen 22, the answer 24, scoring 22, the node and credential 15, replies 18,
   the fake HubSpot 6, the workflows 16, the leads 4) and 5 n8n tests.
+
+**Day 3.**
+
+- **The eval pays for answers the node rejects, so it counts them.** `scoreLead` throws on a malformed answer and
+  returns no usage, so the runner wraps the request function and adds up the `usage` of every response that comes
+  back, retries included. Cost per lead comes from that, not from the node's output.
+- **The upper bound on cost is computed, not guessed.** A token is at least one byte, so the prompt's UTF-8 bytes
+  bound its tokens; 2,000 tokens per call are allowed for what the API adds around it (the schema, the message
+  framing), which is an allowance, not a proof; output can't pass `max_tokens`. Every lead that reaches Claude may
+  be retried once, up to the cap of 120 calls. With the defaults the plan prints $0.1874, under the $0.50 budget.
+  The runner also checks before each lead that what's left of the budget covers two more calls.
+- **Draft replies aren't evaluated.** There are no labels for a good reply, so the eval measures scoring only.
+- **The eval was not run here.** It needs a Claude API key, which this build never had. `day3.sh` runs it only if
+  `ANTHROPIC_API_KEY` is already exported, and fills the README from `eval/results/latest.json`. Until then the
+  README says it hasn't been run and shows no numbers. The runner itself is tested offline against the fake API:
+  no key means nothing is sent, an over-budget bound means nothing is sent, a full run makes exactly 88 calls and
+  writes results whose totals add up, and a rejected key stops the run after one call.
+- **A wrong key would have made a result out of errors.** Writing the day scripts showed it: with a key the API
+  rejects, every lead ended in an error, the run still finished, and `npm run eval:readme` would have copied 88
+  errors into the README as the result. The runner now stops at the first answer every call would get (HTTP 400,
+  401, 403 or 404), marks the run as stopped early and exits 1, and the README is never filled from such a run.
+- **The README test would have failed CI on the commit with the numbers.** A dry run of `day3.sh` against the fake
+  API filled the README and then ran the tests: the marker test expected filling to make the README longer, which
+  is only true before the first fill. It now checks the results table and that a second fill changes nothing, which
+  holds before and after.
+- **Small costs printed wrong.** `(0.000195).toFixed(5)` is `0.00019`; costs under a cent now use three
+  significant figures.
+- **The publish workflow builds before testing**, because the eval runner's test uses the built code; the starter's
+  version has no test step.
+- **The package lost its build cache.** `npm pack` included `dist/tsconfig.tsbuildinfo` (104,504 bytes); `files` now
+  leaves it out, and the dry run lists 37 files, 22,158 bytes packed.
+- 139 unit tests in nine files (the eval 12 of them) and the same 5 n8n tests.
+
+**Definition of done, checked.** The node scores and drafts, refuses empty and spam enquiries without a model call,
+and fails clearly on malformed answers; the credential sends the key as a bearer token; the three workflows import
+into a clean n8n and the scoring one runs end to end against fakes without duplicates; CI lints, type-checks,
+builds, runs the unit tests and runs the n8n test; the eval refuses without a key, bounds its cost before the first
+call, stops on a rejected key and fills the README when it has run. Not done: a run against real HubSpot, the eval's numbers, publishing to
+npm and n8n's verification.
