@@ -13,8 +13,7 @@ the information that's missing; the workflows put the lead in HubSpot once, howe
 for hot ones, and leave a draft reply on the deal for a person to check and send.
 
 <!-- leadflow:result-line -->
-**Result:** not measured yet. The eval (`npm run eval`) needs a Claude API key and hasn't been run, so there are no
-numbers here.
+**Result:** on 100 hand-labelled leads, claude-haiku-5-5 (effort low) agreed with the label on 97 (97.0%); on the 88 it scored, 85 (96.6%). 0 hot leads were called cold or the other way round. Cost $0.000228 per scored lead; median 1.8 s from lead to checked score. Measured 2026-12-23.
 <!-- /leadflow:result-line -->
 
 ## The node
@@ -134,8 +133,28 @@ published [Haiku 5.5 prices](https://platform.claude.com/docs/en/about-claude/pr
 tokens and $0.50 per million output tokens.
 
 <!-- leadflow:results -->
-The eval hasn't been run yet, so there are no numbers here. They appear after `npm run eval` and
-`npm run eval:readme`.
+| Measure | Value |
+| ------- | ----- |
+| Leads | 100: 88 sent to Claude, 12 refused by the screen |
+| Agreement with the hand labels, all leads | 97 of 100 (97.0%) |
+| Agreement on the leads Claude scored | 85 of 88 (96.6%) |
+| Hot called cold, or cold called hot | 0 |
+| Errors (malformed, refused or failed calls) | 0 |
+| API calls, retries included | 88 |
+| Cost of the run | $0.0201 |
+| Cost per scored lead | $0.000228 |
+| Cost per 100 leads, refused ones included | $0.0201 |
+| Tokens per call, mean | 1,323 in, 191 out (thinking included) |
+| Lead in to checked score, median / 95th percentile | 1.8 s / 2.3 s |
+
+| Label ↓ / node → | hot | warm | cold | refused | error |
+| ---------------- | --: | ---: | ---: | ------: | ----: |
+| hot | 25 | 0 | 0 | 0 | 0 |
+| warm | 3 | 27 | 0 | 0 | 0 |
+| cold | 0 | 0 | 33 | 0 | 0 |
+| refuse | 0 | 0 | 0 | 12 | 0 |
+
+claude-haiku-5-5, effort low, max_tokens 2048, API version 2026-10-21, thresholds 70 and 40, run 2026-12-23T11:53:34.757Z. Cost is the `usage` each response returned, at $0.1 per million input tokens and $0.5 per million output tokens ([pricing](https://platform.claude.com/docs/en/about-claude/pricing), checked 2026-12-20). Time is measured around each call from this machine, so it includes the network. It is the node's part of "time to CRM" only: the HubSpot writes after it were not timed against a real account.
 <!-- /leadflow:results -->
 
 **Time to CRM, and what is measured.** The eval times the node's part: from a lead going in to a checked score

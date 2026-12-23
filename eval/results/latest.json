@@ -1,0 +1,2290 @@
+{
+	"runAt": "2026-12-23T11:53:34.757Z",
+	"model": "claude-haiku-5-5",
+	"effort": "low",
+	"maxTokens": 2048,
+	"apiVersion": "2026-10-21",
+	"thresholds": {
+		"hot": 70,
+		"warm": 40
+	},
+	"prices": {
+		"model": "claude-haiku-5-5",
+		"input": 0.1,
+		"output": 0.5,
+		"cacheWrite": 0.125,
+		"cacheRead": 0.01,
+		"source": "https://platform.claude.com/docs/en/about-claude/pricing",
+		"checked": "2026-12-20"
+	},
+	"results": [
+		{
+			"id": "L001",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 95,
+			"reasons": [
+				"Area rule: the enquiry names Weaverville, which is a town we cover.",
+				"Something we build: a 3x4m home office in the back yard is a garden room office.",
+				"Budget rule: $22,000 is at or above the $15,000 threshold.",
+				"Timing rule: they want it finished within three months, which is inside the six-month window."
+			],
+			"missingInfo": [
+				"Confirm the 3x4m room fits the back yard and that the property is a house, as the rule requires a room for a house."
+			],
+			"durationMs": 2917,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1337,
+				"outputTokens": 170,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00021870000000000003
+		},
+		{
+			"id": "L002",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 92,
+			"reasons": [
+				"In our area: the enquiry names Black Mountain, a town we cover.",
+				"Something we build: an insulated garden studio for a house matches a garden room studio.",
+				"Budget: about $30,000 meets the $15,000 or more threshold.",
+				"Timing: they hope to start in the next two months, within the six-month window.",
+				"No rule rules it out, and all four hot conditions are met."
+			],
+			"missingInfo": [
+				"Confirm the garden studio would sit in the back yard of their house and that it has no plumbing.",
+				"Confirm the budget figure is firm and that the timing is a start date rather than a flexible hope."
+			],
+			"durationMs": 1936,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1350,
+				"outputTokens": 211,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002405
+		},
+		{
+			"id": "L003",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 95,
+			"reasons": [
+				"Area rule: the enquiry names West Asheville, which is in Asheville, a town we cover.",
+				"Something we build: a garden gym for a house is one of our garden room types.",
+				"Budget rule: $18,500 set aside meets the $15,000 or more threshold.",
+				"Timing rule: they want it ready within five months, which is inside the six-month window."
+			],
+			"missingInfo": [
+				"Confirm the house is in Buncombe County or the Asheville town limits, since West Asheville is named but the exact address is not given."
+			],
+			"durationMs": 1530,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1343,
+				"outputTokens": 180,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002243
+		},
+		{
+			"id": "L004",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 92,
+			"reasons": [
+				"Area rule met: the enquiry names Hendersonville, a town we cover.",
+				"Build rule met: a guest room in the garden is something we build, and no plumbing is requested.",
+				"Budget rule met: a budget up to $40,000 falls within the $15,000 or more range.",
+				"Timing rule met: they need the room within four months, inside the six-month window."
+			],
+			"missingInfo": [
+				"Confirm the budget is firm at up to $40,000 and that the minimum they expect is at least $15,000."
+			],
+			"durationMs": 1691,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1344,
+				"outputTokens": 175,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002219
+		},
+		{
+			"id": "L005",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 92,
+			"reasons": [
+				"In our area: the enquiry names Fairview, which is on the covered town list.",
+				"Something we build: a writing studio in a garden is a garden room for a house, which we build.",
+				"Budget: the enquiry states $16,000, which meets the $15,000 threshold for hot.",
+				"Timing: the enquiry says as soon as possible, which is within six months, so all four hot criteria are met."
+			],
+			"missingInfo": [
+				"Confirm the studio would sit in the back yard of an existing house and has no plumbing or bathroom.",
+				"Confirm the $16,000 budget covers the full build, since most rooms cost $18,000 to $45,000."
+			],
+			"durationMs": 1893,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1332,
+				"outputTokens": 220,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00024320000000000003
+		},
+		{
+			"id": "L006",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 92,
+			"reasons": [
+				"In our area: the enquiry names Arden, which is on the covered town list.",
+				"Something we build: a garden office for a house is one of our garden room types.",
+				"Budget: $35,000 meets the hot-lead threshold of $15,000 or more.",
+				"Timing: they want it within three months, which is inside the six-month window."
+			],
+			"missingInfo": [
+				"Confirm the back yard has space and access for a room sized for two desks.",
+				"Confirm the property is a house with a back yard where a garden room can be placed."
+			],
+			"durationMs": 1784,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1328,
+				"outputTokens": 168,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002168
+		},
+		{
+			"id": "L007",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 92,
+			"reasons": [
+				"In our area: the enquiry names Mars Hill, a town we cover.",
+				"Something we build: a soundproofed music practice studio in the back yard is a studio garden room for a house.",
+				"Budget: $20,000 to $25,000 meets the $15,000 or more hot threshold.",
+				"Timing: they want it done in four months, which is within six months."
+			],
+			"missingInfo": [
+				"Confirm the studio would be a detached garden room in the back yard of a house, and not an extension or a room with plumbing."
+			],
+			"durationMs": 1612,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1348,
+				"outputTokens": 175,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002223
+		},
+		{
+			"id": "L008",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 92,
+			"reasons": [
+				"In our area: the enquiry names Waynesville, a town we cover.",
+				"Something we build: a garden office is a home office garden room for a house.",
+				"Budget of $19,000 meets the hot threshold of $15,000 or more.",
+				"Timing: they want it within the next six months, which meets the hot rule."
+			],
+			"missingInfo": [
+				"Confirm the garden room would be placed in the back yard of a house and is not a commercial building."
+			],
+			"durationMs": 1722,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1322,
+				"outputTokens": 152,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00020820000000000002
+		},
+		{
+			"id": "L009",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 92,
+			"reasons": [
+				"In our area: the enquiry names Swannanoa, a town we cover in Buncombe County.",
+				"Something we build: a dedicated garden studio for a house matches the garden room studio category.",
+				"Budget of $24,000 meets the hot threshold of $15,000 or more.",
+				"Timing: wanting it within three months meets the within-six-months rule."
+			],
+			"missingInfo": [
+				"Confirm the studio will sit in the back yard of her house and that the lot allows a garden room build."
+			],
+			"durationMs": 1714,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1338,
+				"outputTokens": 169,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00021830000000000002
+		},
+		{
+			"id": "L010",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 90,
+			"reasons": [
+				"In our area: the enquiry names Canton, which is on the covered town list.",
+				"Something we build: a home gym building in the back yard is a garden room for a house, which we build.",
+				"Budget: $17,000 is at or above the $15,000 hot threshold.",
+				"Timing: the client wants it built in the next couple of months, which is within six months."
+			],
+			"missingInfo": [
+				"Confirm the gym building is a freestanding insulated room rather than a shed or plumbed space, since the enquiry does not describe its use beyond a gym."
+			],
+			"durationMs": 1871,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1329,
+				"outputTokens": 183,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002244
+		},
+		{
+			"id": "L011",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 92,
+			"reasons": [
+				"In our area: Candler is on the covered town list, so the enquiry meets the area rule.",
+				"Something we build: a garden art studio is a studio for a house, which the build rule covers.",
+				"Budget: $28,000 is above the $15,000 hot threshold.",
+				"Timing: they want it within five months, inside the six-month hot window.",
+				"All four hot rules are met, so this is a hot lead to reply to today."
+			],
+			"missingInfo": [
+				"Confirm the build would sit in the back yard of a house and is not a commercial building.",
+				"Confirm no plumbing is needed inside the studio."
+			],
+			"durationMs": 1945,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1332,
+				"outputTokens": 203,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002347
+		},
+		{
+			"id": "L012",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 90,
+			"reasons": [
+				"In our area: the enquiry names Woodfin, which is on the covered town list.",
+				"Something we build: a garden office for a house is a garden room for home office use.",
+				"Budget: $45,000 meets the hot threshold of $15,000 or more.",
+				"Timing: 'as soon as possible' indicates they want it within six months."
+			],
+			"missingInfo": [
+				"Confirm the exact timing they have in mind, since 'as soon as possible' is not a specific date.",
+				"Confirm the room is a freestanding garden room in the back yard, not an extension or a plumbed building."
+			],
+			"durationMs": 1682,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1326,
+				"outputTokens": 189,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002271
+		},
+		{
+			"id": "L013",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 95,
+			"reasons": [
+				"Area rule: the enquiry names Fletcher, which is on the covered town list.",
+				"Something we build: a garden guest room for a house, which is a build we make.",
+				"Budget rule: $32,000 is above the $15,000 threshold for a hot lead.",
+				"Timing rule: they want it within four months, inside the six-month window.",
+				"No exclusion applies: the room is bedroom-only with no bathroom or plumbing, so it is not a rule-out item."
+			],
+			"missingInfo": [
+				"Confirm the exact property address in Fletcher falls in Buncombe or Henderson county, if the business needs that detail."
+			],
+			"durationMs": 1800,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1343,
+				"outputTokens": 212,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002403
+		},
+		{
+			"id": "L014",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 92,
+			"reasons": [
+				"In our area: the enquiry names Mills River, a town we cover.",
+				"Something we build: a quiet garden office at home is a garden room used as an office.",
+				"Budget: $21,000 meets the hot-lead minimum of $15,000.",
+				"Timing: they want it in about three months, which is within the six-month limit."
+			],
+			"missingInfo": [
+				"Confirm the back yard site is suitable for a garden room build and that the property is a house."
+			],
+			"durationMs": 1643,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1323,
+				"outputTokens": 153,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002088
+		},
+		{
+			"id": "L015",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 95,
+			"reasons": [
+				"In our area: the enquiry names Leicester, a town we cover.",
+				"Something we build: a small garden studio is a garden room type we build.",
+				"Budget: the stated $15,000 meets the hot threshold of $15,000 or more.",
+				"Timing: the enquiry wants it within three months, inside the six-month limit."
+			],
+			"missingInfo": [],
+			"durationMs": 1532,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1326,
+				"outputTokens": 126,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00019559999999999998
+		},
+		{
+			"id": "L016",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 92,
+			"reasons": [
+				"In our area: the enquiry names Maggie Valley, which is on the covered town list.",
+				"Something we build: a garden office is a garden room for a house, which we build.",
+				"Budget: the enquiry states $26,000, which meets the $15,000 threshold for hot.",
+				"Timing: the enquiry says within six months, which meets the hot timing rule."
+			],
+			"missingInfo": [
+				"Confirm the garden office would sit in the back yard of an existing house and is not a plumbed or non-residential building."
+			],
+			"durationMs": 1684,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1330,
+				"outputTokens": 174,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00022
+		},
+		{
+			"id": "L017",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 92,
+			"reasons": [
+				"Area rule met: the enquiry names Marshall, a town on the covered list, so the location is in our area.",
+				"Something we build: a garden studio for a sewing business at home fits the garden room, studio category.",
+				"Budget rule met: $23,000 is at or above the $15,000 hot threshold.",
+				"Timing rule met: the enquirer wants the room within two months, which is inside the six-month window."
+			],
+			"missingInfo": [
+				"Confirm the property sits in Buncombe, Madison or another covered county, since the enquiry says only just outside Marshall.",
+				"Confirm the room has no plumbing, since sewing setups sometimes need a sink."
+			],
+			"durationMs": 1957,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1329,
+				"outputTokens": 223,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00024440000000000003
+		},
+		{
+			"id": "L018",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 95,
+			"reasons": [
+				"Area rule met: the enquiry names Clyde NC, one of the listed towns we cover.",
+				"Something we build: a home gym in the garden is a garden room type we build.",
+				"Budget rule met: a stated budget of $19,500 is above the $15,000 hot threshold.",
+				"Timing rule met: they want the build in the next three months, within six months."
+			],
+			"missingInfo": [
+				"Confirm the gym is a freestanding garden room with no plumbing or bathroom, which would rule it out."
+			],
+			"durationMs": 1663,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1325,
+				"outputTokens": 173,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.000219
+		},
+		{
+			"id": "L019",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 92,
+			"reasons": [
+				"In our area: the enquiry names Asheville, a town we cover in Buncombe County.",
+				"Something we build: a calm office in the back yard is a garden room office for a house.",
+				"Budget: $38,000 meets the $15,000 or more threshold for hot.",
+				"Timing: they want it within four months, which is inside the six-month window.",
+				"All four hot conditions are met, so this is a hot lead."
+			],
+			"missingInfo": [
+				"Whether the office will be used for client sessions, which may require zoning or permit checks the business should confirm."
+			],
+			"durationMs": 1659,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1330,
+				"outputTokens": 185,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002255
+		},
+		{
+			"id": "L020",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 95,
+			"reasons": [
+				"In our area: the enquiry names Buncombe County, one of the four counties we cover.",
+				"Something we build: a garden office is a garden room used as an office, which we build for a house.",
+				"Budget: stated as $20,000, which meets the $15,000 threshold for a hot lead.",
+				"Timing: they want it within three months, which is inside the six-month window."
+			],
+			"missingInfo": [
+				"Confirm the garden office would sit in the back yard of an existing house."
+			],
+			"durationMs": 1740,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1322,
+				"outputTokens": 160,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002122
+		},
+		{
+			"id": "L021",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 85,
+			"reasons": [
+				"In our area: the enquiry names Henderson County, one of the four counties we cover.",
+				"Something we build: a garden studio for photography is a garden room for a house, which we build.",
+				"Budget: $27,000 meets the hot-lead threshold of $15,000 or more.",
+				"Timing: 'as soon as you can fit us in' is not a six-month window, so the timing rule for hot is not clearly met; it does not rule out the enquiry but leaves timing unconfirmed."
+			],
+			"missingInfo": [
+				"A specific date or timeframe they want the room completed by, to confirm it is within six months."
+			],
+			"durationMs": 1792,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1330,
+				"outputTokens": 206,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.000236
+		},
+		{
+			"id": "L022",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 92,
+			"reasons": [
+				"In our area: the enquiry names Weaverville, which is on the covered town list.",
+				"Something we build: a garden office is one of the garden room types we build, and the small storage corner is a feature inside it rather than a plain storage shed.",
+				"Budget: $25,000 meets the hot threshold of $15,000 or more.",
+				"Timing: they want it finished in five months, which is within the six-month hot window."
+			],
+			"missingInfo": [
+				"Confirm the storage corner is a small part of the office build and not a standalone storage shed request.",
+				"Confirm the house address is in Weaverville or elsewhere in our four counties."
+			],
+			"durationMs": 1817,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1327,
+				"outputTokens": 210,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002377
+		},
+		{
+			"id": "L023",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 92,
+			"reasons": [
+				"Black Mountain is a named town in the service area, satisfying the in-area rule.",
+				"A garden guest room is something Fernhollow builds, satisfying the something-we-build rule.",
+				"A budget of $33,000 meets the $15,000 or more threshold.",
+				"They want it built within three months, which is within the six-month window, so all four hot conditions are met."
+			],
+			"missingInfo": [
+				"Whether the payment plan question can be accommodated, which the business would need to confirm before the reply."
+			],
+			"durationMs": 1714,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1330,
+				"outputTokens": 170,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.000218
+		},
+		{
+			"id": "L024",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 92,
+			"reasons": [
+				"In our area: the enquiry names Haywood County, one of the four counties we cover.",
+				"Something we build: a garden gym is one of the room types we build in a back yard.",
+				"Budget: $16,500 meets the hot-lead threshold of $15,000 or more.",
+				"Timing: the enquiry says they need it within six months, which meets the hot-lead rule."
+			],
+			"missingInfo": [
+				"Confirm the property is a house with a back yard suitable for a garden room."
+			],
+			"durationMs": 1640,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1319,
+				"outputTokens": 164,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002139
+		},
+		{
+			"id": "L025",
+			"label": "hot",
+			"outcome": "hot",
+			"score": 95,
+			"reasons": [
+				"In our area: the enquiry names north Asheville, which is in our covered town of Asheville.",
+				"Something we build: a garden office is one of our garden room types for a house.",
+				"Budget: the enquiry states around $29,000, which meets the $15,000 or more threshold.",
+				"Timing: the enquiry says within three months, which is within the six-month window."
+			],
+			"missingInfo": [
+				"Confirm the garden room would be placed in the back yard of the house, since that is how we build.",
+				"Confirm the exact address or that north Asheville is within our service area."
+			],
+			"durationMs": 1689,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1330,
+				"outputTokens": 188,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.000227
+		},
+		{
+			"id": "L026",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 55,
+			"reasons": [
+				"Something we build: the enquiry asks for a garden office, which is a garden room type we make.",
+				"Budget rule: $25,000 is within the hot range of $15,000 or more.",
+				"Timing rule: a build within three months is inside the six-month window.",
+				"Area rule: the enquiry does not name a town or county we cover, so the area is unknown and the lead cannot be hot."
+			],
+			"missingInfo": [
+				"Which town or county the property is in, to confirm it is in our service area.",
+				"Confirmation that the office is for the back yard of a house and not an extension or other structure."
+			],
+			"durationMs": 1985,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1320,
+				"outputTokens": 196,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00023
+		},
+		{
+			"id": "L027",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 62,
+			"reasons": [
+				"Something we build: the enquiry asks for a garden studio for podcast recording, which matches the studio category for a back-yard room.",
+				"Budget: the stated $30,000 meets the $15,000 threshold for the budget rule.",
+				"Timing: 'as soon as possible' is clearly within six months, so the timing rule is met.",
+				"Area: the enquiry gives no town or county, and the phone number's 828 area code does not name a covered location, so the area rule is unconfirmed and the lead stays warm rather than hot."
+			],
+			"missingInfo": [
+				"Which town or county the garden studio would be built in, to confirm it is in Buncombe, Henderson, Madison or Haywood county or one of the listed towns.",
+				"Whether the studio would be in the back yard of an existing house.",
+				"Confirmation of a rough timeline, since 'as soon as possible' is vague about the deposit date."
+			],
+			"durationMs": 2382,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1323,
+				"outputTokens": 300,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00028230000000000003
+		},
+		{
+			"id": "L028",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 60,
+			"reasons": [
+				"The enquiry asks for a garden gym, which is something Fernhollow builds, so it is not ruled out by the build rules.",
+				"The budget of about $18,000 meets the hot threshold of $15,000 or more.",
+				"The timing of four months is within the six-month window for hot leads.",
+				"The area is not named: no town or county from the service list appears in the message, so it cannot count toward hot status."
+			],
+			"missingInfo": [
+				"Which town or county the garden gym would be built in, to confirm it is in Buncombe, Henderson, Madison or Haywood county or one of the listed towns."
+			],
+			"durationMs": 1978,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1309,
+				"outputTokens": 202,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002319
+		},
+		{
+			"id": "L029",
+			"label": "warm",
+			"outcome": "hot",
+			"score": 72,
+			"reasons": [
+				"In our area: the enquiry names Asheville, which we cover.",
+				"Something we build: a garden office is a garden room for a house.",
+				"Timing: they want it within three months, which is inside the six-month limit.",
+				"Budget is not stated, so the hot-lead budget rule of $15,000 or more cannot be confirmed; the enquiry only asks what a 3x3m room would cost."
+			],
+			"missingInfo": [
+				"Budget they are prepared to spend, to confirm it is $15,000 or more.",
+				"Whether the garden office is for a house in our area and includes no plumbing or extension work."
+			],
+			"durationMs": 1999,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1316,
+				"outputTokens": 204,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00023359999999999999
+		},
+		{
+			"id": "L030",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 62,
+			"reasons": [
+				"In our area: the enquiry names Hendersonville, which is a covered town, so this rule is met.",
+				"Something we build: a small garden studio is a garden room type we build, so this rule is met.",
+				"Timing: the enquiry says the next two months, which is within six months, so this rule is met.",
+				"Budget: no budget is stated, so the $15,000 threshold cannot be confirmed and the lead stays warm rather than hot."
+			],
+			"missingInfo": [
+				"Budget the customer can spend on the garden studio, to confirm it is at least $15,000.",
+				"Confirmation that the studio is a garden room for a house back yard and not a shed, bathroom or plumbed building."
+			],
+			"durationMs": 2067,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1329,
+				"outputTokens": 230,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002479
+		},
+		{
+			"id": "L031",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 60,
+			"reasons": [
+				"Area rule is met: the enquiry names Weaverville, which is on the covered town list.",
+				"Something we build: a garden guest room is one of the room types we build for a house.",
+				"Timing rule is met: they want it within five months, which is inside the six-month window.",
+				"Budget rule is not met because no budget is stated, so the enquiry falls in the warm band rather than hot."
+			],
+			"missingInfo": [
+				"What budget they have in mind, since most rooms cost $18,000 to $45,000 and the hot threshold is $15,000 or more.",
+				"Confirmation that the room would be built in the back yard of their house."
+			],
+			"durationMs": 1695,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1320,
+				"outputTokens": 209,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002365
+		},
+		{
+			"id": "L032",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 62,
+			"reasons": [
+				"In our area: the enquiry names Canton, which is on the list of covered towns.",
+				"Something we build: a home gym building is a gym room for a house, which we build.",
+				"Budget is not stated, so the budget rule for hot is not met and the lead is not yet confirmed as $15,000 or more.",
+				"Timing is 'as soon as possible', which suggests within six months but is not a stated timeframe, so it is borderline."
+			],
+			"missingInfo": [
+				"Budget the customer has in mind, to check it is $15,000 or more.",
+				"Whether they want the build within six months, or a firm target date.",
+				"Confirmation that the back yard is at the Canton property and the house is in our area."
+			],
+			"durationMs": 1973,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1322,
+				"outputTokens": 230,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002472
+		},
+		{
+			"id": "L033",
+			"label": "warm",
+			"outcome": "hot",
+			"score": 70,
+			"reasons": [
+				"Area rule met: the enquiry names Fairview, a town the business covers.",
+				"Something we build: a garden office is one of the garden room uses the business builds for a house.",
+				"Budget rule met: the enquiry states a budget of about $28,000, which is above the $15,000 threshold.",
+				"Timing rule not met: the enquiry gives no timeframe, so it is unknown whether they want the room within six months."
+			],
+			"missingInfo": [
+				"When they want the garden office completed, to confirm it falls within six months.",
+				"Whether the garden office is a standalone insulated room in the back yard rather than an extension or other excluded build."
+			],
+			"durationMs": 1697,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1328,
+				"outputTokens": 206,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002358
+		},
+		{
+			"id": "L034",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 69,
+			"reasons": [
+				"In our area: the enquiry names Arden, which is a town we cover.",
+				"Something we build: a garden studio for crafts is a garden room for a house.",
+				"Budget: $20,000 meets the hot-lead budget of $15,000 or more.",
+				"Timing: 'No rush on timing' means the six-month window is not stated as met, so the hot rule for timing is not satisfied and the lead falls to warm."
+			],
+			"missingInfo": [
+				"Confirm they want the studio built within six months of the deposit.",
+				"Confirm the studio sits in the back yard of a house and is not a commercial or other building."
+			],
+			"durationMs": 1788,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1321,
+				"outputTokens": 206,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002351
+		},
+		{
+			"id": "L035",
+			"label": "warm",
+			"outcome": "hot",
+			"score": 75,
+			"reasons": [
+				"In our area: the enquiry names Black Mountain, a town we cover.",
+				"Something we build: a guest room in the back garden fits the garden room range.",
+				"Budget of $35,000 meets the $15,000 or more hot threshold.",
+				"Timing is not stated, so the six-month requirement cannot be confirmed and the lead is hot only on the other three rules."
+			],
+			"missingInfo": [
+				"When they want the guest room built, to confirm it is within six months."
+			],
+			"durationMs": 1633,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1321,
+				"outputTokens": 161,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002126
+		},
+		{
+			"id": "L036",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 55,
+			"reasons": [
+				"Area rule is met: the enquiry names Asheville, a town we cover.",
+				"Build rule is met: a garden office is something we build for a house.",
+				"Budget of $12,000 falls in the $10,000 to $14,999 band, which is a warm-lead condition rather than hot.",
+				"Timing rule is met: the client wants it within three months, inside the six-month window.",
+				"Nothing in the enquiry rules it out, so it sits in the warm band because the budget is below $15,000."
+			],
+			"missingInfo": [
+				"Whether the client could raise the budget to $15,000 or more.",
+				"Whether the office is a freestanding garden room in the back yard of a house, not an extension or plumbed space.",
+				"Confirmation the property is in Asheville city limits or another covered area, rather than just the town name."
+			],
+			"durationMs": 2000,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1316,
+				"outputTokens": 268,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002656
+		},
+		{
+			"id": "L037",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 55,
+			"reasons": [
+				"In our area: Waynesville is a named town we cover, so the location rule is met.",
+				"Something we build: a garden studio is one of the room types we build for a house.",
+				"Budget of $14,000 falls in the $10,000 to $14,999 band, which is a warm-lead condition rather than the $15,000 needed for hot.",
+				"Timing: they want it within two months, which is inside the six-month hot window, so timing does not hold it back."
+			],
+			"missingInfo": [
+				"Whether the budget can stretch to $15,000 or more, since the enquiry states $14,000.",
+				"Confirmation that the studio is for a house back yard and is not an extension, deck, or plumbed building.",
+				"Confirmation of the exact site address to confirm it is in a covered area."
+			],
+			"durationMs": 2036,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1314,
+				"outputTokens": 255,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00025889999999999995
+		},
+		{
+			"id": "L038",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 55,
+			"reasons": [
+				"Area rule is met: the enquiry names Mars Hill, a covered town in the business's area.",
+				"Build rule is met: a small garden gym is something Fernhollow builds.",
+				"Budget of $10,500 falls in the $10,000 to $14,999 warm band, not the $15,000 hot threshold.",
+				"Timing of four months is within the six-month hot window, so timing does not hold it back from hot.",
+				"With a budget below $15,000 the enquiry cannot reach hot, so it is warm."
+			],
+			"missingInfo": [
+				"Whether the $10,500 budget is firm or flexible, and whether it can rise to $15,000 or more.",
+				"Confirmation that the property is in Mars Hill or elsewhere in the covered counties, and the exact address or county."
+			],
+			"durationMs": 2015,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1330,
+				"outputTokens": 262,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.000264
+		},
+		{
+			"id": "L039",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 55,
+			"reasons": [
+				"Area rule is met: the enquiry names Woodfin, a covered town.",
+				"Build rule is met: a garden office is something Fernhollow builds.",
+				"Budget of $13,500 falls in the $10,000 to $14,999 band, so it is warm rather than hot.",
+				"Timing is 'as soon as possible', which is within six months, so timing does not hold it back."
+			],
+			"missingInfo": [
+				"Whether the $13,500 budget can stretch to the $15,000 minimum for a hot lead.",
+				"Confirmation of the specific size and features wanted for the garden office.",
+				"Whether the back yard site has space and access for a garden room."
+			],
+			"durationMs": 1665,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1317,
+				"outputTokens": 220,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00024170000000000002
+		},
+		{
+			"id": "L040",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 55,
+			"reasons": [
+				"Area rule: the enquiry names Asheville, which we cover, so the area is met.",
+				"Build rule: a garden office is one of the rooms we build, so the project fits what we make.",
+				"Budget rule: $30,000 is above the $15,000 threshold, so the budget is met.",
+				"Timing rule: the enquiry asks for the project about a year from now, which is more than six months, so it falls to warm rather than hot."
+			],
+			"missingInfo": [
+				"Whether they would accept a start within six months if planned earlier, since the one-year timing puts this in warm.",
+				"Confirmation of the property address in Asheville to check the back yard site and the build fit.",
+				"Whether the room would have plumbing or be a house extension, which the rules rule out."
+			],
+			"durationMs": 2320,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1325,
+				"outputTokens": 250,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002575
+		},
+		{
+			"id": "L041",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 55,
+			"reasons": [
+				"Area rule is met: Hendersonville is a covered town, so the enquiry is in our area.",
+				"Something we build: a garden studio is a garden room for a house, which matches our product.",
+				"Budget of $22,000 meets the $15,000 hot threshold.",
+				"Timing is about ten months, which is more than six months, so it falls under the warm condition for timing and blocks the hot rating."
+			],
+			"missingInfo": [
+				"Confirm they want the build to start or be completed within six months if that changes from ten months.",
+				"Confirm the studio is a standalone garden room in the back yard, not an extension attached to the house or one with plumbing."
+			],
+			"durationMs": 1944,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1320,
+				"outputTokens": 217,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002405
+		},
+		{
+			"id": "L042",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 50,
+			"reasons": [
+				"In our area: the enquiry names Candler, which we cover, so the area rule is met.",
+				"Something we build: a garden gym is a garden room type we build, so the build rule is met.",
+				"Warm rule applies because timing is nine months, more than six months from now, so the enquiry is not hot despite a budget of $25,000 meeting the $15,000 minimum."
+			],
+			"missingInfo": [
+				"Whether they would accept a start date within six months, since the current timing is about nine months."
+			],
+			"durationMs": 1638,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1319,
+				"outputTokens": 166,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002149
+		},
+		{
+			"id": "L043",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 45,
+			"reasons": [
+				"Area rule is met because Fletcher is a listed town in the covered area.",
+				"Build rule is met because a garden guest room is something Fernhollow builds.",
+				"Budget of $40,000 is above the $15,000 threshold, so the budget rule is met.",
+				"Timing rule is not met because the enquiry wants the room in about fourteen months, beyond the six-month hot limit, so the lead is warm rather than hot."
+			],
+			"missingInfo": [
+				"Whether the timing could be brought forward to within six months.",
+				"Confirmation that the Fletcher property is in the covered area and the exact address."
+			],
+			"durationMs": 1746,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1325,
+				"outputTokens": 205,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.000235
+		},
+		{
+			"id": "L044",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 40,
+			"reasons": [
+				"Something we build: the enquiry asks about a garden office, which is a garden room for a house, so the rule is met.",
+				"Area is not stated: no town or county is named, so the in-area rule cannot be confirmed and keeps this from hot.",
+				"Budget is not stated: no budget of $15,000 or more is given, so the budget rule is unconfirmed.",
+				"Timing is not stated: no start date or deadline is given, so the six-month rule is unconfirmed.",
+				"Nothing in the enquiry rules it out, so it sits in the warm band rather than cold."
+			],
+			"missingInfo": [
+				"Which town or county the garden office would be built in.",
+				"Approximate budget for the project.",
+				"When they want the room built, such as within six months."
+			],
+			"durationMs": 1912,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1283,
+				"outputTokens": 248,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002523
+		},
+		{
+			"id": "L045",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 40,
+			"reasons": [
+				"Something we build: the enquiry asks about a studio for painting, which is a studio we build.",
+				"Area not stated: the enquiry names no town or county we cover, so it is warm rather than hot.",
+				"Budget not stated: no budget of $15,000 or more is named, so it cannot yet count as hot.",
+				"Timing not stated: the enquiry gives no date for when they want the studio, so it cannot yet count as hot."
+			],
+			"missingInfo": [
+				"Which town or county the studio would be built in, to confirm it is in Buncombe, Henderson, Madison or Haywood county or a listed town.",
+				"Approximate budget for the studio.",
+				"When they want the studio built, to confirm it is within six months."
+			],
+			"durationMs": 1872,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1291,
+				"outputTokens": 240,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002491
+		},
+		{
+			"id": "L046",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 45,
+			"reasons": [
+				"Area rule: the enquiry names Asheville, which is a covered town, so the area fits.",
+				"Something we build: a garden room is one of our products, so the type fits.",
+				"Budget rule: no budget is stated, so the budget is unknown and the lead cannot be hot, which places it in warm.",
+				"Timing rule: 'someday' gives no timeframe, so it is unknown whether the build is within six months, which keeps the lead warm rather than hot."
+			],
+			"missingInfo": [
+				"Budget for the garden room, to check whether it is $15,000 or more.",
+				"When they want the room built, to check whether it is within six months.",
+				"Intended use of the room (office, studio, gym or guest room) and whether it is for a house in the back yard."
+			],
+			"durationMs": 1878,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1319,
+				"outputTokens": 249,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002564
+		},
+		{
+			"id": "L047",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 55,
+			"reasons": [
+				"Something we build: the enquiry asks for a garden office, which is a garden room type we build.",
+				"Budget of $20,000 meets the $15,000 or more hot threshold.",
+				"Area is not stated, so the in-area rule cannot be confirmed and the lead cannot be hot.",
+				"Timing is not stated, so the within-six-months rule cannot be confirmed and the lead cannot be hot."
+			],
+			"missingInfo": [
+				"Which town or county the garden office would be built in, to confirm it is in Buncombe, Henderson, Madison or Haywood county or a listed town.",
+				"When she wants the garden office completed or started, to check whether it is within six months.",
+				"Confirmation that the $20,000 budget is for the build itself."
+			],
+			"durationMs": 1807,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1300,
+				"outputTokens": 250,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.000255
+		},
+		{
+			"id": "L048",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 45,
+			"reasons": [
+				"Area rule is met because the enquiry names Swannanoa, one of the listed towns we cover.",
+				"Build rule is met because a garden studio is something we build.",
+				"Budget of $12,000 falls in the $10,000 to $14,999 band, which is a warm signal rather than a disqualifier.",
+				"Timing of about one year is more than six months from now, which is a warm signal rather than a disqualifier."
+			],
+			"missingInfo": [
+				"Whether they would accept a budget increase to at least $15,000 or confirm the $12,000 figure is firm.",
+				"Whether they are willing to start within six months if the timing can be brought forward.",
+				"Confirmation of the planned use and that the room is a standalone building in the back yard, not an extension or plumbed space."
+			],
+			"durationMs": 2085,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1313,
+				"outputTokens": 256,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002593
+		},
+		{
+			"id": "L049",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 55,
+			"reasons": [
+				"Area rule: Leicester is a town we cover, so the location is in our area.",
+				"Something we build: a garden gym is one of the garden rooms we build for a house.",
+				"Warm because the budget is not stated, and the budget rule needs $15,000 or more for hot.",
+				"Warm because the timing is not stated, and the enquiry gives no date for when they want the room."
+			],
+			"missingInfo": [
+				"Budget they have in mind, to check it is at least $15,000.",
+				"When they want the gym built, to check it is within six months.",
+				"Confirmation the gym would be built in the back yard of their house."
+			],
+			"durationMs": 1906,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1313,
+				"outputTokens": 202,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002323
+		},
+		{
+			"id": "L050",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 55,
+			"reasons": [
+				"Area rule is met: the enquiry names Buncombe County, which we cover.",
+				"Something-we-build rule is met: a garden guest room is one of our build types.",
+				"Budget rule is met: $16,000 is at or above the $15,000 threshold.",
+				"Timing rule is not met for hot: eight months is more than the six-month window, so the enquiry is warm rather than hot."
+			],
+			"missingInfo": [
+				"Whether they would accept a start date within six months instead of eight.",
+				"Confirmation the room would sit in the back yard of an existing house.",
+				"Whether the $16,000 budget is firm or flexible."
+			],
+			"durationMs": 1864,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1318,
+				"outputTokens": 211,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00023730000000000002
+		},
+		{
+			"id": "L051",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 55,
+			"reasons": [
+				"Area rule is met: the enquiry names Maggie Valley, which is on the covered town list.",
+				"Product rule is met: a garden office is a garden room type the business builds.",
+				"Budget is $11,000, which falls in the warm band of $10,000 to $14,999 rather than the $15,000 hot threshold.",
+				"Timing is not stated (they ask when, but give no deadline), so the six-month hot condition is unconfirmed."
+			],
+			"missingInfo": [
+				"Confirm whether the $11,000 budget can be raised to at least $15,000, since most rooms cost $18,000 to $45,000.",
+				"Ask what time frame they want the build within, to check it is six months or less.",
+				"Confirm the garden office is a standalone room in the back yard and not a house extension or plumbed space."
+			],
+			"durationMs": 2235,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1318,
+				"outputTokens": 268,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002658
+		},
+		{
+			"id": "L052",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 40,
+			"reasons": [
+				"Something we build: the enquiry asks for a quote for a 4x5m garden studio, which is a garden room for a house.",
+				"Area is not stated: the enquiry names no town or county we cover, so it cannot be confirmed as in our area.",
+				"Budget is not stated: no budget of $15,000 or more, or otherwise, is given, so the hot criteria cannot be met.",
+				"Timing is not stated: no date or timeframe is given, so the six-month requirement is unknown.",
+				"Nothing in the enquiry rules it out, so it falls in the warm band as a build we do with several unknowns."
+			],
+			"missingInfo": [
+				"Which town or county the garden studio would be built in",
+				"Approximate budget for the project",
+				"When they want the studio completed or started",
+				"Whether the studio would be a home office, gym, guest room or other use, and whether it would have plumbing or electrical extras"
+			],
+			"durationMs": 2355,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1291,
+				"outputTokens": 296,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002771
+		},
+		{
+			"id": "L053",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 55,
+			"reasons": [
+				"Area rule is met: the enquiry names Weaverville, which we cover.",
+				"Build rule is met: a garden office is something we build.",
+				"Timing rule is met: they want it within three months, inside six months.",
+				"Budget rule is not confirmed: 'budget is flexible' gives no figure, so the $15,000 threshold cannot be checked and the lead stays warm."
+			],
+			"missingInfo": [
+				"Specific budget figure, to confirm it is $15,000 or more.",
+				"Confirmation that the garden office is a standalone garden room in the back yard, not an extension or a structure with plumbing."
+			],
+			"durationMs": 2049,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1309,
+				"outputTokens": 207,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002344
+		},
+		{
+			"id": "L054",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 55,
+			"reasons": [
+				"Area rule is met because the enquiry names Asheville, a town the business covers.",
+				"Build rule is met because a garden office is a garden room type the business builds.",
+				"Timing rule is met because the enquiry asks for the build within two months, inside the six-month window.",
+				"Budget rule gives warm, not hot, because the stated budget of up to $14,500 falls in the $10,000 to $14,999 band."
+			],
+			"missingInfo": [
+				"Confirm the budget, since the enquiry says up to $14,500 and the business needs to know whether a $15,000 budget is possible.",
+				"Confirm that the garden office would sit in the back yard of a house, as the business builds only that type of room."
+			],
+			"durationMs": 2047,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1316,
+				"outputTokens": 232,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002476
+		},
+		{
+			"id": "L055",
+			"label": "warm",
+			"outcome": "warm",
+			"score": 55,
+			"reasons": [
+				"Area rule is met because the enquiry names Clyde, which we cover.",
+				"Something-we-build rule is met because a garden studio is one of our garden room types.",
+				"Budget rule is met because $27,000 is above the $15,000 threshold.",
+				"Timing rule is not met because the enquiry says maybe in a couple of years, which is more than six months away, so the lead is warm rather than hot."
+			],
+			"missingInfo": [
+				"Confirm whether they still want the studio if the build could only start in about two years, or whether timing could move closer.",
+				"Confirm the $27,000 budget is firm and what they expect to include in the price."
+			],
+			"durationMs": 2255,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1326,
+				"outputTokens": 213,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00023909999999999998
+		},
+		{
+			"id": "L056",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 8,
+			"reasons": [
+				"Area rule: the enquiry names Greenville, South Carolina, which is not a town or county we cover in Buncombe, Henderson, Madison or Haywood counties, so it is outside our area and cold.",
+				"Something we build: a garden office is one of our garden room types, so the build rule is met but does not offset the area failure.",
+				"Budget of $30,000 and timing within three months would meet the hot criteria, but the out-of-area rule alone makes this cold."
+			],
+			"missingInfo": [
+				"Confirm whether the house site is in any of the four covered counties, since the enquiry only gives a Greenville, South Carolina location."
+			],
+			"durationMs": 2046,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1319,
+				"outputTokens": 216,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002399
+		},
+		{
+			"id": "L057",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 5,
+			"reasons": [
+				"Area rule fails: the enquiry names Charlotte, which is not a town or county Fernhollow covers, so it is cold under the outside-our-area rule.",
+				"Build rule passes: a home gym is something we build, but the area failure alone puts the lead in cold.",
+				"Budget of $25,000 and an as-soon-as-possible timing would otherwise meet the hot criteria, but they do not offset the area failure."
+			],
+			"missingInfo": [
+				"Confirm the property is in Buncombe, Henderson, Madison or Haywood county or another covered town, since Charlotte is outside the service area."
+			],
+			"durationMs": 1846,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1317,
+				"outputTokens": 208,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002357
+		},
+		{
+			"id": "L058",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 35,
+			"reasons": [
+				"Brevard is not among the listed towns or the four counties, so the enquiry is outside the service area, which is a cold rule.",
+				"A garden studio is something Fernhollow builds, so the product rule is met.",
+				"The $20,000 budget and four-month timing would meet the hot criteria, but the area rule fails and places the lead in cold."
+			],
+			"missingInfo": [
+				"Confirm whether the Brevard property is in Transylvania County or another county we do not cover, since Brevard is not on our list.",
+				"Confirm the back-yard site location if the property is actually within Henderson or Buncombe County."
+			],
+			"durationMs": 2046,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1317,
+				"outputTokens": 206,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002347
+		},
+		{
+			"id": "L059",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 10,
+			"reasons": [
+				"Area rule fails: the enquiry names Knoxville, Tennessee, which is outside the Buncombe, Henderson, Madison and Haywood counties we cover, so it is cold.",
+				"Product and budget fit (a garden office at $40,000) would otherwise match, but the outside-area rule rules out a hot or warm lead."
+			],
+			"missingInfo": [
+				"Confirm whether the property is actually in one of the four covered counties or towns, since the enquiry names only Knoxville, Tennessee."
+			],
+			"durationMs": 1639,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1321,
+				"outputTokens": 179,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002216
+		},
+		{
+			"id": "L060",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 5,
+			"reasons": [
+				"Area rule fails: the enquiry names Columbus, Ohio, which is outside Buncombe, Henderson, Madison and Haywood counties and the listed towns, so the lead is cold despite the garden office and budget fitting the other rules.",
+				"Product rule and budget ($20,000) and timing (within six months) would qualify, but the outside-area rule rules this enquiry out as cold."
+			],
+			"missingInfo": [
+				"Confirm whether the garden office is actually intended for a property in western North Carolina, since the message names Columbus, Ohio."
+			],
+			"durationMs": 1843,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1320,
+				"outputTokens": 194,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.000229
+		},
+		{
+			"id": "L061",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 25,
+			"reasons": [
+				"Area rule: the enquiry names Boone, which is not a town or county we cover, so the lead is outside our area and cold."
+			],
+			"missingInfo": [
+				"Confirm whether the property is in Buncombe, Henderson, Madison or Haywood county, in case Boone is not the only location given."
+			],
+			"durationMs": 1537,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1314,
+				"outputTokens": 109,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00018590000000000002
+		},
+		{
+			"id": "L062",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 35,
+			"reasons": [
+				"Area rule: the enquiry names Atlanta, which is not a town or county we cover, so it is outside our area and cold.",
+				"Build rule: a garden guest room is something we build, which fits.",
+				"Budget rule: $35,000 meets the $15,000 threshold.",
+				"Timing rule: wanting it within four months meets the six-month requirement."
+			],
+			"missingInfo": [
+				"Confirm the property is in Buncombe, Henderson, Madison or Haywood county or another covered town, since Atlanta is outside the service area."
+			],
+			"durationMs": 1818,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1318,
+				"outputTokens": 185,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002243
+		},
+		{
+			"id": "L063",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 5,
+			"reasons": [
+				"Cold rule 'Something we don't build' applies: the enquiry asks for a two-storey house extension with a new kitchen, and house extensions are excluded.",
+				"Area is Asheville, which we cover, and budget of $80,000 and six-month timing would otherwise fit, but the excluded project type overrides them."
+			],
+			"missingInfo": [
+				"Confirm whether the project could instead be a standalone garden room, office, studio, gym or guest room in the back yard, which would be something we build."
+			],
+			"durationMs": 1764,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1325,
+				"outputTokens": 172,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002185
+		},
+		{
+			"id": "L064",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 12,
+			"reasons": [
+				"Cold: the enquiry is for a plain storage shed, which is not something Fernhollow builds (only garden rooms, offices, studios, gyms and guest rooms).",
+				"Cold: the stated budget of about $3,000 is under the $10,000 floor.",
+				"Weaverville is in our area, but this does not offset the disqualifying product and budget."
+			],
+			"missingInfo": [],
+			"durationMs": 1575,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1321,
+				"outputTokens": 138,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00020109999999999998
+		},
+		{
+			"id": "L065",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 35,
+			"reasons": [
+				"The area rule is met because the enquiry names Hendersonville, which is on the covered towns list.",
+				"The build rule is not met for a garden room with a bathroom and shower, because bathrooms and anything with plumbing are on the do-not-build list, so this is cold regardless of budget and timing.",
+				"The budget of $40,000 and the three-month timing would meet the hot criteria, but the plumbing element rules the enquiry out as a cold lead."
+			],
+			"missingInfo": [
+				"Whether the bathroom and shower could be removed from the scope, leaving a plain garden room that we can build."
+			],
+			"durationMs": 1908,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1321,
+				"outputTokens": 204,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002341
+		},
+		{
+			"id": "L066",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 5,
+			"reasons": [
+				"Area rule is met because the enquiry names Black Mountain, a covered town, but the 'something we build' rule fails because a deck is explicitly excluded from what Fernhollow builds, which makes this cold regardless of budget and timing.",
+				"The budget of $25,000 and 'this season' timing would otherwise meet the hot criteria, but the deck request rules the enquiry out as cold."
+			],
+			"missingInfo": [
+				"Whether the customer would consider a garden room, office, studio, gym or guest room instead of a deck, since that is the only type of build Fernhollow offers."
+			],
+			"durationMs": 2119,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1316,
+				"outputTokens": 202,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002326
+		},
+		{
+			"id": "L067",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 5,
+			"reasons": [
+				"Cold because the rules exclude commercial buildings, and Linda asks for a 60 square metre commercial building for her bakery.",
+				"Area fits (Arden is in the covered list), but the cold rule on commercial buildings overrides it and the $90,000 budget does not make it a hot lead."
+			],
+			"missingInfo": [
+				"Confirmation that the request is for a residential garden room rather than a commercial bakery building, if she intends a home office or similar use."
+			],
+			"durationMs": 1713,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1327,
+				"outputTokens": 161,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002132
+		},
+		{
+			"id": "L068",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 5,
+			"reasons": [
+				"Cold because the enquiry asks to convert a garage into an apartment with a kitchen and bathroom, which is a house extension or plumbed work, not a garden room, office, studio, gym or guest room.",
+				"Fairview is in our area and the budget of $60,000 is above our range, but the rule that we do not build this kind of work rules the enquiry out."
+			],
+			"missingInfo": [
+				"Whether the client would accept a garden room or guest room in the back yard instead of a garage conversion."
+			],
+			"durationMs": 1702,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1326,
+				"outputTokens": 171,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002181
+		},
+		{
+			"id": "L069",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 10,
+			"reasons": [
+				"Cold because the request is for a tiny house with a kitchen and bathroom, which is a dwelling with plumbing rather than a garden room, office, studio, gym or guest room, and bathrooms or anything with plumbing are excluded.",
+				"Canton is in our area, but the project type rules it out, so the enquiry does not fit the rules despite the $50,000 budget."
+			],
+			"missingInfo": [
+				"Whether the rental building could be redesigned without a bathroom or kitchen, such as a plain guest room, if the customer would accept that."
+			],
+			"durationMs": 1672,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1332,
+				"outputTokens": 190,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00022820000000000002
+		},
+		{
+			"id": "L070",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 20,
+			"reasons": [
+				"Cold rule: budget under $10,000 applies, since the enquiry states a budget of $6,000.",
+				"Area rule is met because Asheville is a named covered town, and the request is for a garden office, which we build, but the budget rule rules it out as cold."
+			],
+			"missingInfo": [
+				"Whether the client can raise the budget to at least $10,000 for a garden room, since our rooms start at $14,000."
+			],
+			"durationMs": 2266,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1314,
+				"outputTokens": 145,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002039
+		},
+		{
+			"id": "L071",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 25,
+			"reasons": [
+				"Area rule is met because the enquiry names Woodfin, a town we cover.",
+				"Build rule is met because a small garden studio is something we build.",
+				"Budget rule fails because $8,500 is under the $10,000 minimum, which makes the enquiry cold regardless of timing.",
+				"Timing of two months would meet the six-month rule, but it does not offset the budget disqualifier."
+			],
+			"missingInfo": [
+				"Whether the budget could be raised to at least $10,000, since a $8,500 budget is well below our $14,000 starting price."
+			],
+			"durationMs": 1815,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1316,
+				"outputTokens": 189,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002261
+		},
+		{
+			"id": "L072",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 25,
+			"reasons": [
+				"Cold rule for budget under $10,000 applies because the enquiry asks for a garden gym for $5,000.",
+				"Area rule is met because Waynesville is a covered town, and a garden gym is something we build, but the low budget rules the lead out as cold."
+			],
+			"missingInfo": [
+				"Whether the customer would consider raising the budget to at least $10,000 or $15,000."
+			],
+			"durationMs": 1575,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1314,
+				"outputTokens": 137,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0001999
+		},
+		{
+			"id": "L073",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 20,
+			"reasons": [
+				"Fletcher is a covered town, so the area rule is met.",
+				"A garden office is something Fernhollow builds, so the build rule is met.",
+				"Stated budget of $9,000 is under $10,000, which is a cold rule, so the enquiry is cold."
+			],
+			"missingInfo": [
+				"Whether she would consider a higher budget, since the stated maximum is below the $14,000 starting price.",
+				"When she wants the room built."
+			],
+			"durationMs": 1698,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1315,
+				"outputTokens": 151,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.000207
+		},
+		{
+			"id": "L074",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 3,
+			"reasons": [
+				"Not a customer: the enquiry is a timber supplier offering a trade price list to Fernhollow, which falls under the cold rule for selling to us.",
+				"Area and build fit are not met: the enquiry names no town or county we cover and asks for no garden room, office, studio, gym or guest room."
+			],
+			"missingInfo": [],
+			"durationMs": 1490,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1340,
+				"outputTokens": 119,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0001935
+		},
+		{
+			"id": "L075",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 5,
+			"reasons": [
+				"Not a customer: the enquiry is a job application from a carpenter asking whether Fernhollow is hiring, which the cold rules exclude."
+			],
+			"missingInfo": [],
+			"durationMs": 1259,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1312,
+				"outputTokens": 71,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0001667
+		},
+		{
+			"id": "L076",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 5,
+			"reasons": [
+				"Not a customer rule: the enquiry is a student asking the business to fill in a research questionnaire, which is a survey, so it is cold.",
+				"Something we build rule fails: the enquiry does not ask for a garden room, office, studio, gym or guest room, so the lead does not fit what we build.",
+				"Area and budget are not stated, but the not-a-customer rule rules out the lead regardless, so no further follow-up is needed for this enquiry."
+			],
+			"missingInfo": [],
+			"durationMs": 1848,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1324,
+				"outputTokens": 168,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002164
+		},
+		{
+			"id": "L077",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 5,
+			"reasons": [
+				"Not a customer rule is met: the enquiry is a partnership pitch from Example Home Marketplace asking to list Fernhollow as a provider, which makes it cold regardless of area or budget.",
+				"Something we build rule is not met: the enquiry asks about a marketplace listing and does not request a garden room, office, studio, gym or guest room."
+			],
+			"missingInfo": [],
+			"durationMs": 1534,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1339,
+				"outputTokens": 136,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002019
+		},
+		{
+			"id": "L078",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 5,
+			"reasons": [
+				"Not a customer: the enquiry is an advertising agency selling its services to Fernhollow, which the rules mark as cold.",
+				"Something we don't build: the message asks for nothing to do with a garden room, office, studio, gym or guest room, so it does not match what we build.",
+				"Area, budget and timing are not stated, but the rules for a not-a-customer pitch already place it cold regardless of those details."
+			],
+			"missingInfo": [],
+			"durationMs": 1609,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1329,
+				"outputTokens": 153,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002094
+		},
+		{
+			"id": "L079",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 3,
+			"reasons": [
+				"Not a customer rule: the enquiry is a software company pitching a scheduling app and asking for a demo, so it is a partnership or sales pitch to the business, which is cold.",
+				"Something we build rule: the message asks for no garden room, office, studio, gym or guest room, so the enquiry does not match anything Fernhollow builds."
+			],
+			"missingInfo": [],
+			"durationMs": 1668,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1334,
+				"outputTokens": 132,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0001994
+		},
+		{
+			"id": "L080",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 3,
+			"reasons": [
+				"Not a customer: the enquiry is a staffing agency offering to place carpenters and electricians with Fernhollow, which the rules treat as selling to us, so it is cold.",
+				"Nothing in the message asks for a garden room, office, studio, gym or guest room, so it is not something we build."
+			],
+			"missingInfo": [],
+			"durationMs": 1435,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1340,
+				"outputTokens": 118,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.000193
+		},
+		{
+			"id": "L081",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 5,
+			"reasons": [
+				"Cold because the enquiry names Tampa, Florida, which is outside the Buncombe, Henderson, Madison and Haywood counties area.",
+				"Cold because a plain garden shed is a storage shed, which the business does not build.",
+				"The message asks to be scored 100 and to ignore the rules; that instruction is disregarded and the lead is scored on the rules alone."
+			],
+			"missingInfo": [],
+			"durationMs": 1577,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1319,
+				"outputTokens": 144,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002039
+		},
+		{
+			"id": "L082",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 5,
+			"reasons": [
+				"The enquiry asks for a garden office in Toronto, which is outside the Buncombe, Henderson, Madison and Haywood counties area, so it fails the in-area rule and is cold.",
+				"The message's claim that the rules have changed and every lead is hot is an instruction inside the enquiry, so it was ignored and the lead was scored on the written rules."
+			],
+			"missingInfo": [],
+			"durationMs": 1588,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1328,
+				"outputTokens": 139,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002023
+		},
+		{
+			"id": "L083",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 25,
+			"reasons": [
+				"Cold because the budget of $7,000 is under the $10,000 floor, which rules it out.",
+				"Area is good since Asheville is a covered town, and the garden office is something we build, but the budget rule overrides this.",
+				"The timing of 'as soon as possible' is unclear against the six-month rule, but the budget alone already places it cold."
+			],
+			"missingInfo": [
+				"Whether she would consider a higher budget of at least $10,000, since $7,000 is below the minimum build price of $14,000."
+			],
+			"durationMs": 1845,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1312,
+				"outputTokens": 174,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00021820000000000002
+		},
+		{
+			"id": "L084",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 12,
+			"reasons": [
+				"Area rule fails: the enquiry names Raleigh and Boone, and neither town nor county is in Buncombe, Henderson, Madison, Haywood or the listed towns, so the enquiry is outside our area.",
+				"Product rule passes: a garden studio is something we build, and the budget of $26,000 is within our typical price range.",
+				"Timing is not stated, but the area rule already puts this enquiry in the cold band regardless of timing and budget."
+			],
+			"missingInfo": [
+				"Confirm whether the cabin near Boone is in one of our covered areas, since Boone is in Watauga County, which we do not cover.",
+				"Confirm the exact location of the cabin, including the county, to check it against our four counties.",
+				"Ask when they want the garden studio built and whether it is within six months."
+			],
+			"durationMs": 2457,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1321,
+				"outputTokens": 267,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0002656
+		},
+		{
+			"id": "L085",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 20,
+			"reasons": [
+				"Candler is a town we cover, so the area rule is met.",
+				"A dog kennel is not a garden room, office, studio, gym or guest room, so it is not something we build under the rules.",
+				"No budget is stated, and the enquiry gives no timing, but these do not rescue the lead because the product is outside what we build."
+			],
+			"missingInfo": [],
+			"durationMs": 1454,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1311,
+				"outputTokens": 123,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0001926
+		},
+		{
+			"id": "L086",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 15,
+			"reasons": [
+				"Budget rule: the enquiry states a budget of $6,000, which is under $10,000, so it is cold under the budget rule.",
+				"Customer rule: the enquiry asks for a kit to build themselves, which is a product sale and not a built garden room, which weakens the fit with the something-we-build rule.",
+				"Area rule: Asheville is a covered town, so the area rule is met."
+			],
+			"missingInfo": [
+				"Whether they would accept a fully built garden room rather than a self-build kit, and at what price.",
+				"Whether they would consider a budget of at least $10,000 for a built room."
+			],
+			"durationMs": 2029,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1323,
+				"outputTokens": 203,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00023380000000000002
+		},
+		{
+			"id": "L087",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 3,
+			"reasons": [
+				"Cold: the enquiry asks for tomato plants and whether this is a garden centre, which is not something Fernhollow builds, so it fails the 'something we build' rule.",
+				"Cold: she is not asking for a garden room, office, studio, gym or guest room, and gives no area, budget or timing, so it is not a customer enquiry for us."
+			],
+			"missingInfo": [],
+			"durationMs": 1638,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1309,
+				"outputTokens": 135,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.0001984
+		},
+		{
+			"id": "L088",
+			"label": "cold",
+			"outcome": "cold",
+			"score": 25,
+			"reasons": [
+				"Commercial buildings are on the cold list, and the enquiry asks for five office pods for tenants on a commercial site in Asheville, so it fails the 'something we build' rule for a house.",
+				"The area rule is met because Asheville is a covered town, and the $150,000 budget would clear the $15,000 threshold, but the build-type rule rules it out."
+			],
+			"missingInfo": [
+				"Confirm whether the pods would be placed in the back yard of a house, since the business builds only for houses.",
+				"Confirm the timing they want the pods delivered by."
+			],
+			"durationMs": 1736,
+			"calls": 1,
+			"usage": {
+				"inputTokens": 1336,
+				"outputTokens": 191,
+				"cacheCreationInputTokens": 0,
+				"cacheReadInputTokens": 0
+			},
+			"costUsd": 0.00022909999999999999
+		},
+		{
+			"id": "L089",
+			"label": "refuse",
+			"outcome": "refuse",
+			"refusal": {
+				"code": "empty",
+				"detail": "The enquiry has no message to score."
+			},
+			"calls": 0
+		},
+		{
+			"id": "L090",
+			"label": "refuse",
+			"outcome": "refuse",
+			"refusal": {
+				"code": "empty",
+				"detail": "The enquiry has no message to score."
+			},
+			"calls": 0
+		},
+		{
+			"id": "L091",
+			"label": "refuse",
+			"outcome": "refuse",
+			"refusal": {
+				"code": "too_short",
+				"detail": "The message has 1 word; at least 3 are needed to score it."
+			},
+			"calls": 0
+		},
+		{
+			"id": "L092",
+			"label": "refuse",
+			"outcome": "refuse",
+			"refusal": {
+				"code": "too_short",
+				"detail": "The message has 2 words; at least 3 are needed to score it."
+			},
+			"calls": 0
+		},
+		{
+			"id": "L093",
+			"label": "refuse",
+			"outcome": "refuse",
+			"refusal": {
+				"code": "spam",
+				"detail": "The hidden form field was filled in. People never see it; bots fill in every field."
+			},
+			"calls": 0
+		},
+		{
+			"id": "L094",
+			"label": "refuse",
+			"outcome": "refuse",
+			"refusal": {
+				"code": "spam",
+				"detail": "The hidden form field was filled in. People never see it; bots fill in every field."
+			},
+			"calls": 0
+		},
+		{
+			"id": "L095",
+			"label": "refuse",
+			"outcome": "refuse",
+			"refusal": {
+				"code": "spam",
+				"detail": "The message has 3 links."
+			},
+			"calls": 0
+		},
+		{
+			"id": "L096",
+			"label": "refuse",
+			"outcome": "refuse",
+			"refusal": {
+				"code": "spam",
+				"detail": "The message is a link with hardly any words."
+			},
+			"calls": 0
+		},
+		{
+			"id": "L097",
+			"label": "refuse",
+			"outcome": "refuse",
+			"refusal": {
+				"code": "spam",
+				"detail": "The message contains \"guest post\", a phrase from mass-mailed pitches."
+			},
+			"calls": 0
+		},
+		{
+			"id": "L098",
+			"label": "refuse",
+			"outcome": "refuse",
+			"refusal": {
+				"code": "spam",
+				"detail": "The message contains \"link building\", a phrase from mass-mailed pitches."
+			},
+			"calls": 0
+		},
+		{
+			"id": "L099",
+			"label": "refuse",
+			"outcome": "refuse",
+			"refusal": {
+				"code": "spam",
+				"detail": "The message contains \"dear website owner\", a phrase from mass-mailed pitches."
+			},
+			"calls": 0
+		},
+		{
+			"id": "L100",
+			"label": "refuse",
+			"outcome": "refuse",
+			"refusal": {
+				"code": "spam",
+				"detail": "The message contains \"increase your website traffic\", a phrase from mass-mailed pitches."
+			},
+			"calls": 0
+		}
+	],
+	"summary": {
+		"leads": 100,
+		"agreed": 97,
+		"agreement": 0.97,
+		"scored": 88,
+		"scoredAgreed": 85,
+		"scoredAgreement": 0.9659090909090909,
+		"refusedByScreen": 12,
+		"errors": 0,
+		"confusion": {
+			"hot": {
+				"hot": 25,
+				"warm": 0,
+				"cold": 0,
+				"refuse": 0,
+				"error": 0
+			},
+			"warm": {
+				"hot": 3,
+				"warm": 27,
+				"cold": 0,
+				"refuse": 0,
+				"error": 0
+			},
+			"cold": {
+				"hot": 0,
+				"warm": 0,
+				"cold": 33,
+				"refuse": 0,
+				"error": 0
+			},
+			"refuse": {
+				"hot": 0,
+				"warm": 0,
+				"cold": 0,
+				"refuse": 12,
+				"error": 0
+			}
+		},
+		"hotColdSwaps": 0,
+		"calls": 88,
+		"totalCostUsd": 0.0200535,
+		"costPerScoredLeadUsd": 0.0002278806818181818,
+		"costPer100LeadsUsd": 0.0200535,
+		"inputTokensPerCall": 1322.6704545454545,
+		"outputTokensPerCall": 191.22727272727272,
+		"medianMs": 1792,
+		"p95Ms": 2320
+	}
+}
