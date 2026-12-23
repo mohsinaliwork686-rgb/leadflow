@@ -193,6 +193,7 @@ describe('filling the README', () => {
 		expect(() => fillReadme('# no markers', runFile())).toThrow('README.md has no');
 	});
 
+	// True before the eval has been run and after its numbers are in, so it holds in the commit that adds them.
 	it("finds both pairs of markers in the project's README, once each", () => {
 		const projectReadme = readFileSync(join(ROOT, 'README.md'), 'utf8');
 		for (const marker of [...MARKERS.line, ...MARKERS.section]) {
@@ -200,7 +201,8 @@ describe('filling the README', () => {
 		}
 		const filled = fillReadme(projectReadme, runFile());
 		expect(filled).toContain(resultLine(runFile()));
-		expect(filled.split('\n').length).toBeGreaterThan(projectReadme.split('\n').length);
+		expect(filled).toContain('| Agreement on the leads Claude scored | 1 of 1 (100.0%) |');
+		expect(fillReadme(filled, runFile())).toBe(filled);
 	});
 });
 
