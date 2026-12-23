@@ -37,7 +37,7 @@ export function resultLine(run: RunFile): string {
 	const s = run.summary;
 	const date = run.runAt.slice(0, 10);
 	const parts = [
-		`**Result:** on ${s.leads} hand-labelled leads, ${run.model} (effort ${run.effort}) agreed with the label on ` +
+		`**Result:** on ${s.leads} labelled leads, ${run.model} (effort ${run.effort}) agreed with the label on ` +
 			`${s.agreed} (${percent(s.agreement)}); on the ${s.scored} it scored, ${s.scoredAgreed} ` +
 			`(${percent(s.scoredAgreement)}).`,
 		`${s.hotColdSwaps} hot lead${s.hotColdSwaps === 1 ? ' was' : 's were'} called cold or the other way round.`,
@@ -68,7 +68,7 @@ export function resultsSection(run: RunFile): string {
 		'| Measure | Value |',
 		'| ------- | ----- |',
 		`| Leads | ${s.leads}: ${s.scored + s.errors} sent to Claude, ${s.refusedByScreen} refused by the screen |`,
-		`| Agreement with the hand labels, all leads | ${s.agreed} of ${s.leads} (${percent(s.agreement)}) |`,
+		`| Agreement with the labels, all leads | ${s.agreed} of ${s.leads} (${percent(s.agreement)}) |`,
 		`| Agreement on the leads Claude scored | ${s.scoredAgreed} of ${s.scored} (${percent(s.scoredAgreement)}) |`,
 		`| Hot called cold, or cold called hot | ${s.hotColdSwaps} |`,
 		`| Errors (malformed, refused or failed calls) | ${s.errors} |`,

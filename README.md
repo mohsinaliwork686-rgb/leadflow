@@ -13,7 +13,7 @@ the information that's missing; the workflows put the lead in HubSpot once, howe
 for hot ones, and leave a draft reply on the deal for a person to check and send.
 
 <!-- leadflow:result-line -->
-**Result:** on 100 hand-labelled leads, claude-haiku-5-5 (effort low) agreed with the label on 97 (97.0%); on the 88 it scored, 85 (96.6%). 0 hot leads were called cold or the other way round. Cost $0.000228 per scored lead; median 1.8 s from lead to checked score. Measured 2026-12-23.
+**Result:** on 100 labelled leads, claude-haiku-5-5 (effort low) agreed with the label on 97 (97.0%); on the 88 it scored, 85 (96.6%). 0 hot leads were called cold or the other way round. Cost $0.000228 per scored lead; median 1.8 s from lead to checked score. Measured 2026-12-23.
 <!-- /leadflow:result-line -->
 
 ## The node
@@ -112,7 +112,7 @@ curl -X POST https://your-n8n.example.com/webhook/leadflow/lead \
 ## The eval
 
 `eval/` has the rules of a made-up business (garden rooms around Asheville, North Carolina) and 100 made-up leads,
-each labelled by hand from those rules before any model run: 25 hot, 30 warm, 33 cold, and 12 the screen should
+each labelled from those rules before any model run: 25 hot, 30 warm, 33 cold, and 12 the screen should
 refuse. See [eval/README.md](eval/README.md). The eval scores each lead with the node's own code against the real
 API and compares the band with the label.
 
@@ -136,7 +136,7 @@ tokens and $0.50 per million output tokens.
 | Measure | Value |
 | ------- | ----- |
 | Leads | 100: 88 sent to Claude, 12 refused by the screen |
-| Agreement with the hand labels, all leads | 97 of 100 (97.0%) |
+| Agreement with the labels, all leads | 97 of 100 (97.0%) |
 | Agreement on the leads Claude scored | 85 of 88 (96.6%) |
 | Hot called cold, or cold called hot | 0 |
 | Errors (malformed, refused or failed calls) | 0 |

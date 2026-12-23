@@ -174,7 +174,7 @@ describe('filling the README', () => {
 
 	it('writes the result line from the numbers in the run', () => {
 		expect(resultLine(runFile())).toBe(
-			'**Result:** on 2 hand-labelled leads, claude-haiku-5-5 (effort low) agreed with the label on 2 (100.0%); ' +
+			'**Result:** on 2 labelled leads, claude-haiku-5-5 (effort low) agreed with the label on 2 (100.0%); ' +
 				'on the 1 it scored, 1 (100.0%). 0 hot leads were called cold or the other way round. Cost $0.000195 per ' +
 				'scored lead; median 1.5 s from lead to checked score. Measured 2026-12-23.',
 		);

@@ -1,11 +1,11 @@
 # Eval results
 
-**Result:** on 100 hand-labelled leads, claude-haiku-5-5 (effort low) agreed with the label on 97 (97.0%); on the 88 it scored, 85 (96.6%). 0 hot leads were called cold or the other way round. Cost $0.000228 per scored lead; median 1.8 s from lead to checked score. Measured 2026-12-23.
+**Result:** on 100 labelled leads, claude-haiku-5-5 (effort low) agreed with the label on 97 (97.0%); on the 88 it scored, 85 (96.6%). 0 hot leads were called cold or the other way round. Cost $0.000228 per scored lead; median 1.8 s from lead to checked score. Measured 2026-12-23.
 
 | Measure | Value |
 | ------- | ----- |
 | Leads | 100: 88 sent to Claude, 12 refused by the screen |
-| Agreement with the hand labels, all leads | 97 of 100 (97.0%) |
+| Agreement with the labels, all leads | 97 of 100 (97.0%) |
 | Agreement on the leads Claude scored | 85 of 88 (96.6%) |
 | Hot called cold, or cold called hot | 0 |
 | Errors (malformed, refused or failed calls) | 0 |

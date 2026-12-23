@@ -1,4 +1,4 @@
-// The eval's labelled leads. They are made up, labelled by hand from eval/rules.md before any model run, and must
+// The eval's labelled leads. They are made up, labelled from eval/rules.md before any model run, and must
 // stay clear of real people: reserved example domains and 555-01xx numbers only.
 
 import { readFileSync } from 'node:fs';

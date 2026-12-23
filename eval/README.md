@@ -21,7 +21,7 @@ studios around Asheville, North Carolina. The scoring workflow ships with the sa
 | `cold`   |    33 | Outside the area, something they don't build, a budget under $10,000, or not a customer (suppliers, job seekers, pitches, two that tell the model how to score)    |
 | `refuse` |    12 | Empty, one or two words, the hidden honeypot field filled in, links, or a known spam phrase: the node's screen stops these before any call                         |
 
-Each label was given by hand by applying `rules.md` to the enquiry, before any model run, and `why` says which part
+Each label was given by applying `rules.md` to the enquiry, before any model run, and `why` says which part
 of the rules decided it. With hot at 70 and warm at 40, a lead counts as agreeing when the node's band (or its
 refusal) matches the label.
 
