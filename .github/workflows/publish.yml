@@ -1,0 +1,38 @@
+# Publishes the package to npm when a version tag (0.1.0, 0.2.0-rc.1, ...) is pushed, with an npm provenance
+# statement. Since 1 May 2026 n8n requires community nodes submitted for verification to be published this way.
+# Adapted from the workflow `npm create @n8n/node` generates (@n8n/node-cli 1.6.5).
+#
+# Nothing triggers it until a version tag is pushed. Before the first release, on npmjs.com, add this repository
+# and publish.yml as a Trusted Publisher for the package (no secret needed), or store an npm granular access token
+# as the NPM_TOKEN repository secret. Then `npm run release` lints, builds, bumps the version, tags and pushes.
+
+name: publish
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  publish:
+    name: publish to npm
+    runs-on: ubuntu-latest
+    permissions:
+      # To mint the OIDC token npm uses for the provenance statement.
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm test
+      - name: release
+        run: |
+          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          npm run release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
